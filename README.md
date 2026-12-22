@@ -1,16 +1,22 @@
-# Nemotron Labs Cascade 3 30B A3B — GGUF ビルドと評価
+# Nemotron Labs Cascade 3 30B A3B — GGUF builds and benchmarks
 
-[NVIDIA配布モデル](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/tree/69f8b672dd1512d2c3025183798d2276ef400c52) からBF16と量子化14版を作成した際のスクリプト、校正統計、評価記録です。モデルの配布予定先は [Hugging Face](https://huggingface.co/spacecatjp/Nemotron-Labs-Cascade-3-30B-A3B-GGUF) です。[モデルのライセンス](MODEL-LICENSE)はOpenMDW 1.1です。[校正データの出典と利用条件](imatrix/SOURCES.md)も参照してください。
+**English** · [日本語](README.ja.md)
 
-## ライセンス
+[Download the 15 GGUF models on Hugging Face](https://huggingface.co/spacecatjp/Nemotron-Labs-Cascade-3-30B-A3B-GGUF). The model card includes recommendations for GPUs with 16, 24, or 32 GB of VRAM.
 
-このプロジェクト独自のスクリプトには [MIT License](LICENSE) を適用します。モデルには [OpenMDW 1.1](MODEL-LICENSE) が適用されます。校正・評価に使用した第三者のコードや文書は、[各出典のライセンス](imatrix/SOURCES.md)に従います。`benchmarks/g4-study/mix.txt` は [llama.cpp](https://github.com/ggml-org/llama.cpp/tree/a1798caa4710c4e0a59bdad63f2e8aae69e1b65f) のソースを抜粋して組み合わせたものです（[MIT](imatrix/llama.cpp-LICENSE)）。
+This repository contains the scripts, calibration statistics, and benchmark results for the BF16 conversion and 14 quantized variants of [NVIDIA’s original model](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/tree/69f8b672dd1512d2c3025183798d2276ef400c52).
 
-## ビルド
+## Licenses
 
-Windows x64、PowerShell 7、Git、uv、Python 3.11、llama.cpp b13598 CUDA 13.5を使用。事前に [common.ps1](scripts/common.ps1) の実行ファイルとモデルのパスを環境に合わせてください。全15本の出力だけで約312 GB必要です。入力・キャッシュ・一時領域は別途必要です。
+The project's original scripts use the [MIT License](LICENSE). The models are distributed under [OpenMDW 1.1](MODEL-LICENSE).
 
-プロジェクト直下で順に実行します。02は不足する元モデルを取得します。06の代わりに、同梱した3分割のImportance Matrixを復元してSHA-256を照合します。独自に再生成するとQ3A〜C用のハッシュ検査に一致しない場合があります。
+Third-party code and documentation used for calibration and evaluation remain subject to their [respective licenses](imatrix/SOURCES.md). The file `benchmarks/g4-study/mix.txt` combines excerpts from [llama.cpp](https://github.com/ggml-org/llama.cpp/tree/a1798caa4710c4e0a59bdad63f2e8aae69e1b65f) under its [MIT License](imatrix/llama.cpp-LICENSE).
+
+## Build the models
+
+We used Windows x64, PowerShell 7, Git, uv, Python 3.11, and llama.cpp b13598 with CUDA 13.5. Set the paths to the executables and source model in [common.ps1](scripts/common.ps1) before running the build. The 15 output files alone require about 312 GB. Allow additional space for the source model, caches, and temporary files.
+
+Run the commands below in order from the repository root. Step 02 downloads any missing source model files. The restore script replaces step 06 by reassembling the bundled importance matrix from three parts and verifying its SHA-256 hash. A matrix generated locally may fail the hash check for Q3A, Q3B, and Q3C.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
@@ -36,22 +42,24 @@ Invoke-Checked $py scripts/g4.py build kl_gain6
 Invoke-Checked $py scripts/g4.py build kl_gain10
 ```
 
-E以降は同梱の感度順位と選定結果を利用します。G4-Expertsは試作、G4-kl_gain10-Expertsは最終版です。再実行時は既存の出力・キャッシュと分けてください。
+Variant E and the G series use the included sensitivity rankings and selection results. `G4-Experts` is the prototype and `G4-kl_gain10-Experts` is the final version. Use separate output and cache directories for subsequent builds.
 
-## 評価記録
+## Benchmark data
 
-| 対象 | データ |
+| Category | Files |
 |---|---|
-| 15モデル | [ファイルサイズ](benchmarks/models.csv)・[BF16基準の精度](benchmarks/quality.csv) |
-| llama-bench・サーバー | [速度](benchmarks/speed.csv)・[VRAM](benchmarks/memory.csv)・[初動](benchmarks/smoke.csv)・[配置試験](benchmarks/residency.csv) |
-| 量子化 | [Q4_K_Mの代替型](benchmarks/quantize-Q4_K_M-20261222-180231-402-fallback.csv)・[Q3容量調査](benchmarks/q3-20261222-185220-185/sizes.csv) |
-| 感度と候補 | [E](benchmarks/e-study/ranking.csv)・[G3](benchmarks/g3-study/ranked.csv)・[G4感度](benchmarks/g4-study/ranking.csv)・[G4組合せ](benchmarks/g4-study/groups.csv) |
-| コーディング | [1,668件](benchmarks/oc-eval/results.csv)・[集計](benchmarks/oc-eval/summary.csv)・[ペア比較](benchmarks/oc-eval/paired.csv)・[VRAM](benchmarks/oc-eval/vram.csv) |
-| OpenCode | [CLI実測](benchmarks/oc-live/results.csv)・[設定例](benchmarks/oc-live/opencode-g3.example.json) |
+| All 15 models | [File sizes](benchmarks/models.csv) · [Quality relative to BF16](benchmarks/quality.csv) |
+| llama-bench and server tests | [Throughput](benchmarks/speed.csv) · [VRAM](benchmarks/memory.csv) · [Time to first token](benchmarks/smoke.csv) · [GPU residency](benchmarks/residency.csv) |
+| Quantization | [Q4_K_M fallbacks](benchmarks/quantize-Q4_K_M-20261222-180231-402-fallback.csv) · [Q3 size estimates](benchmarks/q3-20261222-185220-185/sizes.csv) |
+| Sensitivity and variant selection | [E rankings](benchmarks/e-study/ranking.csv) · [G3 candidates](benchmarks/g3-study/ranked.csv) · [G4 sensitivity](benchmarks/g4-study/ranking.csv) · [G4 combinations](benchmarks/g4-study/groups.csv) |
+| Coding | [All 1,668 runs](benchmarks/oc-eval/results.csv) · [Summary](benchmarks/oc-eval/summary.csv) · [Paired comparisons](benchmarks/oc-eval/paired.csv) · [VRAM](benchmarks/oc-eval/vram.csv) |
+| OpenCode | [CLI results](benchmarks/oc-live/results.csv) · [Example configuration](benchmarks/oc-live/opencode-g3.example.json) |
 
-速度はtokens/s、メモリはMiB。RTX 5090 32GBで測定し、16GB・24GBは使用量から推定しました。速度・初動CSVの旧ファイル名には現在の先頭文字列 `Nemotron-Labs-` がありません。配置試験でのG4は試作、oc-eval内のG4は最終版です。
+We measured throughput in tokens per second and memory in MiB on a 32 GB RTX 5090. Recommendations for 16 GB and 24 GB GPUs are estimates based on observed memory use.
 
-### G3の起動
+The filenames in `speed.csv` and `smoke.csv` predate the `Nemotron-Labs-` prefix. In `residency.csv`, G4 refers to the prototype. In `oc-eval`, G4 refers to the final version.
+
+## Run G3 with OpenCode
 
 ```powershell
 . .\scripts\common.ps1
@@ -59,4 +67,10 @@ $env:Path="$bin;$cuda;$env:Path"
 & "$bin\llama-server.exe" -m "$out\Nemotron-Labs-Cascade3-G3-Experts.gguf" -ngl 99 --n-cpu-moe 0 --fit off -ot token_embd.weight=CUDA0 -c 32768 -np 1 -fa on -b 512 -ub 256 -ctk q8_0 -ctv q8_0 --reasoning on --reasoning-budget 1024 --jinja --host 127.0.0.1 --port 8080 --alias cascade3
 ```
 
-追加評価には外部依存があります。コード採点には [HumanEval](https://github.com/openai/human-eval) のHumanEval.jsonl.gz、[HumanEvalPack](https://huggingface.co/datasets/bigcode/humanevalpack) のPython版をpack.parquetとして benchmarks/oc-eval に配置します。duckdb、Wasmtime 51.0.0、[CPython WASI](https://github.com/brettcannon/cpython-wasi-build/releases/tag/v3.15.3) のwasi/python.wasmとwasi/libも必要です。OpenCode試験には benchmarks/oc-live/cli にCLI 1.19.6のWindows x64版が必要です。実行環境、ダウンロードした問題、個人設定、セッションログは含みません。デモはoc-live.pyでq32cを作成した後に使用します。
+## Additional evaluation dependencies
+
+- **Code grading** — Place `HumanEval.jsonl.gz` from [HumanEval](https://github.com/openai/human-eval) and the Python split of [HumanEvalPack](https://huggingface.co/datasets/bigcode/humanevalpack) under `benchmarks/oc-eval/`. Name the latter file `pack.parquet`.
+- **Test runtime** — Install DuckDB and Wasmtime 51.0.0. Place `wasi/python.wasm` and `wasi/lib` from [CPython WASI](https://github.com/brettcannon/cpython-wasi-build/releases/tag/v3.15.3) under `benchmarks/oc-eval/`.
+- **OpenCode tests** — Install the Windows x64 build of OpenCode CLI 1.19.6 under `benchmarks/oc-live/cli/`. Use `oc-live.py` to create the `q32c` test environment before running the demo.
+
+The repository excludes the runtime environments, downloaded benchmark problems, personal settings, and session logs.
