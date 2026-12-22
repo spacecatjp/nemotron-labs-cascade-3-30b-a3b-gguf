@@ -1,0 +1,16 @@
+{
+  "key": "kl_gain6",
+  "initial": [
+    "blk.13.ffn_down_exps.weight",
+    "blk.6.ffn_down_exps.weight",
+    "blk.6.ffn_up_exps.weight"
+  ],
+  "added": [
+    "blk.1.ffn_down_exps.weight",
+    "blk.10.ffn_down_exps.weight",
+    "blk.24.ffn_up_exps.weight",
+    "blk.3.ffn_down_exps.weight",
+    "blk.49.ffn_up_exps.weight",
+    "blk.8.ffn_up_exps.weight"
+  ]
+}

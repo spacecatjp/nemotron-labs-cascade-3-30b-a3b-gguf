@@ -1,0 +1,4 @@
+* text=auto eol=lf
+imatrix/calibration.part* binary
+imatrix/coding.txt -text
+benchmarks/g4-study/mix.txt -text

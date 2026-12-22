@@ -1,0 +1,130 @@
+[
+  {
+    "lang": "Python",
+    "code": "print(sum(range(2, 12, 3)))",
+    "expected": "26",
+    "actual": "26",
+    "ok": true,
+    "finish": "stop"
+  },
+  {
+    "lang": "Python",
+    "code": "d={i%3:i for i in range(7)}\nprint(sum(d.values()))",
+    "expected": "15",
+    "actual": "15",
+    "ok": true,
+    "finish": "stop"
+  },
+  {
+    "lang": "Python",
+    "code": "a=[1,2,3,4]; a[1:3]=[9]; print(sum(a))",
+    "expected": "14",
+    "actual": "14",
+    "ok": true,
+    "finish": "stop"
+  },
+  {
+    "lang": "Python",
+    "code": "def f(n): return n if n < 2 else f(n-1)+f(n-2)\nprint(f(6))",
+    "expected": "8",
+    "actual": "8",
+    "ok": true,
+    "finish": "stop"
+  },
+  {
+    "lang": "Python",
+    "code": "print(sum(i*i for i in range(6) if i%2))",
+    "expected": "35",
+    "actual": "35",
+    "ok": true,
+    "finish": "stop"
+  },
+  {
+    "lang": "Python",
+    "code": "x=[3,2,4]; print(sum(i*v for i,v in enumerate(x,1)))",
+    "expected": "19",
+    "actual": "19",
+    "ok": true,
+    "finish": "stop"
+  },
+  {
+    "lang": "JavaScript",
+    "code": "console.log([1,2,3,4].filter(x=>x%2===0).map(x=>x+1).join(''));",
+    "expected": "35",
+    "actual": "35",
+    "ok": true,
+    "finish": "stop"
+  },
+  {
+    "lang": "JavaScript",
+    "code": "let x = 7; const f = () => x * 2; x = 9; console.log(f());",
+    "expected": "18",
+    "actual": "18",
+    "ok": true,
+    "finish": "stop"
+  },
+  {
+    "lang": "JavaScript",
+    "code": "console.log(Math.floor(23/4) + 23%4);",
+    "expected": "8",
+    "actual": "8",
+    "ok": true,
+    "finish": "stop"
+  },
+  {
+    "lang": "JavaScript",
+    "code": "const a = [1,2,3]; const b = a; b.push(4); console.log(a.length);",
+    "expected": "4",
+    "actual": "4",
+    "ok": true,
+    "finish": "stop"
+  },
+  {
+    "lang": "JavaScript",
+    "code": "console.log('mississippi'.split('ss').length);",
+    "expected": "3",
+    "actual": "",
+    "ok": false,
+    "finish": "length"
+  },
+  {
+    "lang": "JavaScript",
+    "code": "console.log([5,6,7,8].slice(-3,-1).reduce((a,b)=>a*b,1));",
+    "expected": "42",
+    "actual": "42",
+    "ok": true,
+    "finish": "stop"
+  },
+  {
+    "lang": "PHP 8",
+    "code": "echo array_sum(array_slice([2,4,6,8],1,2));",
+    "expected": "10",
+    "actual": "10",
+    "ok": true,
+    "finish": "stop"
+  },
+  {
+    "lang": "PHP 8",
+    "code": "$x=2; for($i=0;$i<3;$i++) { $x=$x*2+1; } echo $x;",
+    "expected": "23",
+    "actual": "23",
+    "ok": true,
+    "finish": "stop"
+  },
+  {
+    "lang": "PHP 8",
+    "code": "echo count(array_unique([2,2,3,4,3,2]));",
+    "expected": "3",
+    "actual": "3",
+    "ok": true,
+    "finish": "stop"
+  },
+  {
+    "lang": "PHP 8",
+    "code": "echo intdiv(29, 6) * 10 + 29 % 6;",
+    "expected": "45",
+    "actual": "45",
+    "ok": true,
+    "finish": "stop"
+  }
+]

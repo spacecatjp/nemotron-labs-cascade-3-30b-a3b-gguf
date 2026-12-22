@@ -1,0 +1,16 @@
+filename,bytes,GiB
+Nemotron-Labs-Cascade3-BF16.gguf,63181505152,58.842
+Nemotron-Labs-Cascade3-E-Experts-Q8_0.gguf,14767267008,13.753
+Nemotron-Labs-Cascade3-G-IQ3_XXS-IQ4_NL.gguf,14472686816,13.479
+Nemotron-Labs-Cascade3-G2-IQ3_XXS-IQ4_NL-EmbQ5_0.gguf,14516727008,13.52
+Nemotron-Labs-Cascade3-G3-Experts.gguf,14620536032,13.616
+Nemotron-Labs-Cascade3-G4-Experts.gguf,14828154080,13.81
+Nemotron-Labs-Cascade3-G4-kl_gain10-Experts.gguf,14966566112,13.939
+Nemotron-Labs-Cascade3-IQ4_NL-Experts-Q8_0.gguf,18898099392,17.6
+Nemotron-Labs-Cascade3-Q3A-Experts-Q8_0.gguf,14767267008,13.753
+Nemotron-Labs-Cascade3-Q3B-Experts-Q8_0.gguf,13869259968,12.917
+Nemotron-Labs-Cascade3-Q3C-Experts-Q8_0.gguf,13330455744,12.415
+Nemotron-Labs-Cascade3-Q4_0-Experts-Q8_0.gguf,18898099200,17.6
+Nemotron-Labs-Cascade3-Q4_K_M.gguf,24515137536,22.832
+Nemotron-Labs-Cascade3-Q5_0-Experts-Q8_0.gguf,22569950208,21.02
+Nemotron-Labs-Cascade3-Q8_0.gguf,33585503232,31.279

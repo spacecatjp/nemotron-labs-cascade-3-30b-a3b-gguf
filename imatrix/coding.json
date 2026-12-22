@@ -1,0 +1,949 @@
+{
+  "revisions": {
+    "imatrix\\sources\\laravel": "2543302ad08daa6f50d3c1631ec50cbb664f2d69",
+    "imatrix\\sources\\react-ja": "d58449a339c0e06fb735380d321c4d2164471033",
+    "llama.cpp": "a1798caa4710c4e0a59bdad63f2e8aae69e1b65f"
+  },
+  "samples": [
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Database/Eloquent/Casts/AsEncryptedCollection.php",
+      "offset": 0,
+      "sha256": "2f6e601d857fb9a2f1b272e58dab5b7860e6f05450f8bf90d5aeb3e3e7148232",
+      "tokens": 540
+    },
+    {
+      "group": "ja",
+      "path": "imatrix/sources/react-ja/src/content/learn/responding-to-events.md",
+      "offset": 3780,
+      "sha256": "31fb2bf7cd632eaa5e474dc32bd9cf3ef3854f031fff046a2ca838a734440bac",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/Layout/useTocHighlight.tsx",
+      "offset": 0,
+      "sha256": "a8e7338f8e9459c5d3575c388bd2f8b4e79a5c38c3a534da57fa52a69be07c70",
+      "tokens": 516
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Foundation/resources/exceptions/renderer/components/icons/chevrons-down-up.blade.php",
+      "offset": 0,
+      "sha256": "0fad1f2fb5f535160f5715ba10eaf6a83142f738c6290ebc3d788bc1df91fe1b",
+      "tokens": 272
+    },
+    {
+      "group": "en",
+      "path": "llama.cpp/docs/multi-gpu.md",
+      "offset": 2160,
+      "sha256": "6dcf39a3d138a2a0850a2497278b9111592be534bbd06adf8f75421abbfb4faa",
+      "tokens": 250
+    },
+    {
+      "group": "ja",
+      "path": "imatrix/sources/react-ja/src/content/learn/you-might-not-need-an-effect.md",
+      "offset": 5940,
+      "sha256": "11ab831781ce6fc23a173c90b603f838dbb2aa60fc7bc95d202ec073416d30d6",
+      "tokens": 540
+    },
+    {
+      "group": "ja",
+      "path": "imatrix/sources/react-ja/src/content/learn/synchronizing-with-effects.md",
+      "offset": 4320,
+      "sha256": "13c5768f88158ef0ca694793853fcfc6cf881d0456b1c7054e6eec015ae5cd54",
+      "tokens": 540
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/tools/server/tests/unit/test_tools_builtin.py",
+      "offset": 4320,
+      "sha256": "5b230399d2562ca25e01ea2d6409fb9123f093d1589159ca4d5b237921cb5563",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/Sandpack/LoadingOverlay.tsx",
+      "offset": 540,
+      "sha256": "4f6cbc64e5e86a8f1f4a6673c5164e7616092c0b66bc7e5a099cd4938835d02b",
+      "tokens": 416
+    },
+    {
+      "group": "ja",
+      "path": "imatrix/sources/react-ja/src/content/learn/choosing-the-state-structure.md",
+      "offset": 14040,
+      "sha256": "05e6cfcc70de44246401eb08153e16ab7556834e6fbdc9a100df2ba1ac29a976",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/Sandpack/NavigationBar.tsx",
+      "offset": 1080,
+      "sha256": "d756a1ffb47b33c3718e34f3f806ac44c8f226086c31d2477a3393ce42219404",
+      "tokens": 540
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/tests/Validation/ValidationArrayRuleTest.php",
+      "offset": 0,
+      "sha256": "17664d2048fb3e31f2f55b06bd5072bfb1ab7e8927172560ce9f308981f2dfac",
+      "tokens": 540
+    },
+    {
+      "group": "ja",
+      "path": "imatrix/sources/react-ja/src/content/learn/reusing-logic-with-custom-hooks.md",
+      "offset": 540,
+      "sha256": "7f8078acd3b70e87e11959e9209f0463d1465ec711dcb1fa10e40c4d2ed8cf83",
+      "tokens": 539
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Routing/UrlGenerator.php",
+      "offset": 0,
+      "sha256": "fef8db849c5bb04fca58e2f0a0775be4d2750da5b8c8f6f8a176cda77b74be83",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/Challenges/Navigation.tsx",
+      "offset": 540,
+      "sha256": "fe24417b23f0179d5533387c7baa66b361d83734677af7ea15ecc07926a1e385",
+      "tokens": 531
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Database/Schema/ColumnDefinition.php",
+      "offset": 0,
+      "sha256": "ce1e3d3e33d175008a87c1ea9573ed0204feb1d97a5ce64095a5bf4936edd0ad",
+      "tokens": 540
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/examples/llama-eval/llama-server-simulator.py",
+      "offset": 1620,
+      "sha256": "2028e4fbcc4e12ce93ca615d990765469c636f8a5f91a2f11c06a7501a077fea",
+      "tokens": 389
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Validation/Rules/ProhibitedUnless.php",
+      "offset": 0,
+      "sha256": "f5672f4147f63632d0adb1119f4487f442388c5c7f2e99a5c01daab275937718",
+      "tokens": 250
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/tools/server/tests/unit/test_chat_completion.py",
+      "offset": 2160,
+      "sha256": "99d026b300fad24ac20a3de8125d6d73a218b5d62bca80173c0a7b76796f20ba",
+      "tokens": 540
+    },
+    {
+      "group": "ja",
+      "path": "imatrix/sources/react-ja/src/content/learn/choosing-the-state-structure.md",
+      "offset": 7560,
+      "sha256": "5ea30947a4ead2c64e89e9d3179ffce3a24759af129c94886de31cf79b71829d",
+      "tokens": 538
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/Layout/Footer.tsx",
+      "offset": 14040,
+      "sha256": "f62e267b5ba91f6893a6e8008cdc47b5f0d3e99c739ab7f21bae80bbe83754d5",
+      "tokens": 540
+    },
+    {
+      "group": "en",
+      "path": "llama.cpp/docs/development/debugging-tests.md",
+      "offset": 0,
+      "sha256": "76bf1e3ad261cc530fc96bf2c796f07f36ba4eca397001f98b1ab6439a2af2d4",
+      "tokens": 540
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/examples/llama-eval/llama-server-simulator.py",
+      "offset": 2700,
+      "sha256": "0fad1218f7ef96599efdf2de953327252c050ca1c7bd0a08350d893944eb0886",
+      "tokens": 540
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Support/ViewErrorBag.php",
+      "offset": 0,
+      "sha256": "58d952fe656e0cd72abf1965723c92ef87b3db5d8d8e6d2912a07e89dd4713d8",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/Sandpack/Console.tsx",
+      "offset": 1080,
+      "sha256": "df80f25cefc4300680165da8ae64c37007f2589472a5f14db19b185c12a78815",
+      "tokens": 540
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Foundation/Events/Dispatchable.php",
+      "offset": 0,
+      "sha256": "ea534e23e194e7a1800f14fdd8cdb6198ea9a2e844c797912048b2e3ac05aae0",
+      "tokens": 301
+    },
+    {
+      "group": "en",
+      "path": "llama.cpp/tools/server/README.md",
+      "offset": 8640,
+      "sha256": "17a8f00966ec79b87054dd2113af1072b5988c166c426eaaf87aabd2f9910aa0",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/Sandpack/SandpackRSCRoot.tsx",
+      "offset": 0,
+      "sha256": "1279b3b0960261923513ed8389f228c835830f5c119d99bb07f830c2c5857008",
+      "tokens": 538
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/tools/server/tests/unit/test_tool_call.py",
+      "offset": 9720,
+      "sha256": "eddc684e5819c29b950bbb1fc8f769e781e1016790aba8c10e8ad953816de718",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/Layout/TopNav/TopNav.tsx",
+      "offset": 7560,
+      "sha256": "9b626e08e559adb227a5294feb53446d5da8b7592e5ee80afb23d791c6c6cbee",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/Sandpack/runESLint.tsx",
+      "offset": 0,
+      "sha256": "42526569f9dab75d670927a63171952c36379f90778686cbd406f2ce67e18690",
+      "tokens": 482
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/tests/Validation/ValidationInRuleTest.php",
+      "offset": 540,
+      "sha256": "6b420b24701f87a558019b8653eed8423f700c80f9efea7824bebb47c6533f76",
+      "tokens": 528
+    },
+    {
+      "group": "en",
+      "path": "llama.cpp/docs/development/parsing.md",
+      "offset": 3240,
+      "sha256": "a1e7ba436f787493edee87a2aff088ce9e764a86334c0ab30243c089d4b6ea60",
+      "tokens": 541
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/Layout/TopNav/BrandMenu.tsx",
+      "offset": 0,
+      "sha256": "2e59624ec2ac639525cd83e66c3d5e61857abe7aaaeb93462924cef1bf11d880",
+      "tokens": 539
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/examples/llama-eval/llama-server-simulator.py",
+      "offset": 1080,
+      "sha256": "a78438fde88f870e81d60f39c568929693fcb05303695a4804f1cd776b182108",
+      "tokens": 540
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/tools/server/tests/unit/test_tools_builtin.py",
+      "offset": 3240,
+      "sha256": "c3060fa758c501db3a64d0120bfea4c99254ef2bcd754aef35870067f821fa06",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/ExpandableCallout.tsx",
+      "offset": 0,
+      "sha256": "1e009c5295fbca27996695abfad70245d2d24d5c64205d402e03e2f2a20569ee",
+      "tokens": 75
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Routing/CallableDispatcher.php",
+      "offset": 0,
+      "sha256": "b5de3f13b3cac385f5fe51269a974bb719c49b96eef9b57dea429a3611b44961",
+      "tokens": 313
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/YouWillLearnCard.tsx",
+      "offset": 0,
+      "sha256": "de8cfe879c60bb54bb3bc2f5087a91749bd24f3992343fd13345a0e6eabaa012",
+      "tokens": 270
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/examples/llama-eval/agentic_eval.py",
+      "offset": 540,
+      "sha256": "74afee27d5e25db9c0696ea496eb0a3993ccab0b103c180ecaf3a863daf71ff6",
+      "tokens": 538
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Validation/Rules/Unique.php",
+      "offset": 0,
+      "sha256": "dfb25722289a31824502560a41a2375e1e4b398d243840cff3e15ad7fdbf3b6f",
+      "tokens": 430
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Foundation/Http/Middleware/Concerns/ExcludesPaths.php",
+      "offset": 0,
+      "sha256": "c645e89baa9bc8efb3c4753ff4485c55b0bc43863fc35f6fabb8f91597676ec1",
+      "tokens": 402
+    },
+    {
+      "group": "ja",
+      "path": "imatrix/sources/react-ja/src/content/learn/managing-state.md",
+      "offset": 2700,
+      "sha256": "81ca0d34d25fbafc96af9b0680ceacf924429987139fe6ac39a245e4745b2bd6",
+      "tokens": 540
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Database/Eloquent/Relations/HasOneOrManyThrough.php",
+      "offset": 5940,
+      "sha256": "f6e2ad7f5320d8a29086dc4275ecaa77d398e11b9aa28b0e7adc73a2aeb4bb3c",
+      "tokens": 539
+    },
+    {
+      "group": "en",
+      "path": "llama.cpp/docs/function-calling.md",
+      "offset": 4320,
+      "sha256": "1fa833790d55e6a7adb98bbed058dbf08d8b84a17dabac4c1a3a8805a37a9332",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/SocialBanner.tsx",
+      "offset": 0,
+      "sha256": "df68d9f5441b5feef04047beb7f90af385b86c17cbddb14438cfd93aaed52b56",
+      "tokens": 386
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Queue/Jobs/Job.php",
+      "offset": 1620,
+      "sha256": "9922454661d144af71071a84e5dc6460527efe09f70bd6e7dc854576985a0aa1",
+      "tokens": 539
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/ErrorDecoder.tsx",
+      "offset": 0,
+      "sha256": "48b2352d977282c4e4a72ce0a441a49e288c6a245a4af48792ee564b272a45c5",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/Search.tsx",
+      "offset": 0,
+      "sha256": "9a6a913883f7b648a6c1e5bd6d06e3c9c0d2f9cd5e15395cf6610db614f54883",
+      "tokens": 540
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Foundation/EnvironmentDetector.php",
+      "offset": 0,
+      "sha256": "1a1138735c37efcb08c0fb7d0d89f4158f11fc2449757fd0526000500b1d012b",
+      "tokens": 447
+    },
+    {
+      "group": "en",
+      "path": "llama.cpp/docs/build.md",
+      "offset": 7020,
+      "sha256": "ee9dcbe5a48c566f0ddfa90faee448e49d86455d2db5e32e40fdecc7bb5c6d49",
+      "tokens": 540
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/tools/server/tests/unit/test_tool_call.py",
+      "offset": 2700,
+      "sha256": "fc1bac74946822d7293b6bf4cd5c6b9d0a16c38321c87318110ef6a51c067cf1",
+      "tokens": 539
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/Sandpack/useSandpackLint.tsx",
+      "offset": 0,
+      "sha256": "5bdae55afa17fa2265a65304291397c34980e14b6986d166b3bfdfca41f7f3de",
+      "tokens": 331
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/tools/server/tests/unit/test_completion.py",
+      "offset": 5400,
+      "sha256": "155b9ea2ffcfee4e54d6bc9418bd25a7688e918231034c2d6a89dfbcbe1875ae",
+      "tokens": 540
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/examples/llama-eval/agentic_eval.py",
+      "offset": 2160,
+      "sha256": "7e2c9824f47d0256732d8d1e3a454ee68881afe85ff53ab97329339ee7e84360",
+      "tokens": 540
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Support/Env.php",
+      "offset": 540,
+      "sha256": "85acc44a3d251871954ea6bad27729ffba7a09509377863e999b7baacafd8db8",
+      "tokens": 540
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/tools/server/tests/unit/test_completion.py",
+      "offset": 540,
+      "sha256": "72b7123d6abf787d3e88c6a4373403c4d78dce96be00b6917baf5a4c17f9723c",
+      "tokens": 540
+    },
+    {
+      "group": "ja",
+      "path": "imatrix/sources/react-ja/src/content/learn/lifecycle-of-reactive-effects.md",
+      "offset": 5400,
+      "sha256": "d18f0cca24eebabf1b039b3884882c4cc81e326a755708de585a72cad52369b6",
+      "tokens": 540
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/tools/server/tests/unit/test_chat_completion.py",
+      "offset": 3780,
+      "sha256": "db694e366af42c17ccb4b3099f28408f9cb62acb7c4b1d3e5bef2fbb76caf586",
+      "tokens": 540
+    },
+    {
+      "group": "en",
+      "path": "llama.cpp/CONTRIBUTING.md",
+      "offset": 540,
+      "sha256": "18ef1663ec932b96ce9468f4172d3803cbe6520fd7591d1aa2fe2c97badefb86",
+      "tokens": 540
+    },
+    {
+      "group": "en",
+      "path": "llama.cpp/tools/server/tests/README.md",
+      "offset": 1080,
+      "sha256": "9ed2baae4ad9d2f0d41d4d9e5d543c0686ad41ef48047d07fa5cc9efbe5d03d4",
+      "tokens": 540
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Foundation/Providers/ArtisanServiceProvider.php",
+      "offset": 2700,
+      "sha256": "45e6fcb8b415c7fb7ecd257ff202504f7db893e1ce953dae0fffba7c60642778",
+      "tokens": 540
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/tools/server/tests/unit/test_compat_oai_responses.py",
+      "offset": 1620,
+      "sha256": "9ceaff2c475489b527b39f47d0b33f98a3829d7b0ed86477e4323af6a9ff20d2",
+      "tokens": 540
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Database/Eloquent/Casts/AsEnumArrayObject.php",
+      "offset": 0,
+      "sha256": "811f9b24798a14d575df8c3dd05ae4e0edc3e77c8dde9161f6a65f200e87eac9",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/Tag.tsx",
+      "offset": 0,
+      "sha256": "764ba34eb453d95f56ec2f76d507c4726dcdcdd8ea62d2911547bddd1690e894",
+      "tokens": 283
+    },
+    {
+      "group": "en",
+      "path": "llama.cpp/CONTRIBUTING.md",
+      "offset": 0,
+      "sha256": "542f289e88ccd811d8c1255597bddf25e1470cdc3f12146589cca9dfaed706cb",
+      "tokens": 540
+    },
+    {
+      "group": "en",
+      "path": "llama.cpp/docs/development/HOWTO-add-model.md",
+      "offset": 0,
+      "sha256": "6de154fcce9e357d60ae1784789a3040ae7e549bca6eafdcdf9817a3dc8d0956",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/MDXComponents.tsx",
+      "offset": 1080,
+      "sha256": "57b87bd0c7f01fc2b8dbcaf5affb81752dff03b6f8165fbfd458ac436e98abf5",
+      "tokens": 540
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/tools/server/tests/unit/test_chat_completion.py",
+      "offset": 540,
+      "sha256": "bf54dee1255c0c8cf8aa740634ac09301480ca0a0acc631e73debf3607b7ab4d",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/BlogCard.tsx",
+      "offset": 0,
+      "sha256": "f42d3bec2e61a3f2b8ae88e0a2f48d4620255d5f2d537d91337a6e4085d6423f",
+      "tokens": 540
+    },
+    {
+      "group": "en",
+      "path": "llama.cpp/docs/multi-gpu.md",
+      "offset": 0,
+      "sha256": "9e6051a9815fc4892294c04d2b4c32811a52f8d4504a1fe12a8c0eedd29658ad",
+      "tokens": 540
+    },
+    {
+      "group": "ja",
+      "path": "imatrix/sources/react-ja/src/content/learn/responding-to-events.md",
+      "offset": 0,
+      "sha256": "41a15a595fff100792f20d18aa34f4c0888708e94cc7f42452a395909cdb5b0f",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/Diagram.tsx",
+      "offset": 0,
+      "sha256": "d912dcbb191ae7afada4c3604888d5aae7a70049fa122ca35a230bcf532ce9ac",
+      "tokens": 372
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Routing/MiddlewareNameResolver.php",
+      "offset": 0,
+      "sha256": "169a0e4b9461b8cb24c3ee7aced81c663b6d387c10638676f68dbd30118c98db",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/Sandpack/CustomPreset.tsx",
+      "offset": 540,
+      "sha256": "1aa1851174a526b08ffe000ae1bacda3abaecc6d31eb39a27b24708f7095f78b",
+      "tokens": 449
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Database/Eloquent/Relations/MorphToMany.php",
+      "offset": 540,
+      "sha256": "07f8f8851ba54025de2785c0d37e024601848910cb7e7fa17f7d6c50117933b6",
+      "tokens": 540
+    },
+    {
+      "group": "en",
+      "path": "llama.cpp/docs/development/parsing.md",
+      "offset": 3780,
+      "sha256": "8b4a9f6dfe9759b75451bcc05c9575bc82659d2b2c4a40d0f56c2438fae3e32b",
+      "tokens": 329
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/PackageImport.tsx",
+      "offset": 0,
+      "sha256": "44cb5fb2f78aefc6917eaef75720d1ae0e1e160c14a039b35d989a46a5045cb2",
+      "tokens": 257
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Database/SQLiteConnection.php",
+      "offset": 0,
+      "sha256": "770d172c306d55f4047801248c98cec180d85b630a355795a0da0295bf2ceaec",
+      "tokens": 540
+    },
+    {
+      "group": "ja",
+      "path": "imatrix/sources/react-ja/src/content/learn/extracting-state-logic-into-a-reducer.md",
+      "offset": 7560,
+      "sha256": "871a4eceb747e68016d1c57251128f1f49a7b6643faf01c0d2f5e894c75d623f",
+      "tokens": 540
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Queue/Console/ResumeCommand.php",
+      "offset": 0,
+      "sha256": "ea54e71d44aa789ff1618ae1508fe3fbe10b2db54f706971851265b0603f243f",
+      "tokens": 288
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/tests/Database/DatabaseConnectorTest.php",
+      "offset": 4860,
+      "sha256": "c45867259906bad4c8407b52a1467cefa6830f5ccde94ebf36586274cd761ba4",
+      "tokens": 539
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/tools/server/tests/unit/test_chat_completion.py",
+      "offset": 0,
+      "sha256": "97bdacd475708c9fee87d58aee38c650bcd2c744644d602342d0cc9e02c4a439",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/Sandpack/sandpack-rsc/RscFileBridge.tsx",
+      "offset": 0,
+      "sha256": "bac4127dff6140936c7e2e80363aa03ddaeed9af3653ca36601bbd330fa3aad7",
+      "tokens": 253
+    },
+    {
+      "group": "ja",
+      "path": "imatrix/sources/react-ja/src/content/learn/lifecycle-of-reactive-effects.md",
+      "offset": 540,
+      "sha256": "129dd98f618661bcbe7d6f00d40bd4b4587c3dc42f27bec1fd7f65e0375585d9",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/Challenges/Challenges.tsx",
+      "offset": 0,
+      "sha256": "e0e494ed17112cf7a13b8fc1221061c834a1a6b852d39e8f779e756d5cf1aa68",
+      "tokens": 540
+    },
+    {
+      "group": "en",
+      "path": "llama.cpp/docs/function-calling.md",
+      "offset": 3780,
+      "sha256": "2873d050baa8e6384f2b56bd499bc677419a883147015f8f940a5a1f1b7f9a86",
+      "tokens": 540
+    },
+    {
+      "group": "en",
+      "path": "llama.cpp/docs/development/token_generation_performance_tips.md",
+      "offset": 0,
+      "sha256": "b4ca158f134108de62cdf611bf281b101080fe6a0b9b766a48acd8b3c9aec7c3",
+      "tokens": 539
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Database/Console/Migrations/MigrateCommand.php",
+      "offset": 1080,
+      "sha256": "ade6f778c915b4b5c570e8447b8e817fee2e6641af73e413437ffa2f84cf1cf7",
+      "tokens": 236
+    },
+    {
+      "group": "ja",
+      "path": "imatrix/sources/react-ja/src/content/learn/reusing-logic-with-custom-hooks.md",
+      "offset": 4860,
+      "sha256": "f8b1418301189161e80b1148db0680cf48fd72a17b35b87accbfe6b4db612609",
+      "tokens": 540
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/tools/server/tests/unit/test_tools_builtin.py",
+      "offset": 5400,
+      "sha256": "d17e18c3ecbe6415419b1a868826d9824a83ab71aaff5e7978d7542e9d08c937",
+      "tokens": 539
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/Layout/Page.tsx",
+      "offset": 1080,
+      "sha256": "1515b6b0ea5a9ef08674edad2e03f6ea291458a65dce60ecf1490da016e15779",
+      "tokens": 521
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/tests/Routing/RoutingRedirectorTest.php",
+      "offset": 1080,
+      "sha256": "c5b6306023c76a1df53f483b7ccaa4e2f9aae10e4b808b769e376b80fc747ba7",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/ExpandableExample.tsx",
+      "offset": 540,
+      "sha256": "b888757911ee10133c213449710809d2951076ccbfbb07e13fed1022d4035eb5",
+      "tokens": 482
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Validation/ValidationRuleParser.php",
+      "offset": 1080,
+      "sha256": "2b21bc861df7f0318e537a7a4a34283974b3cafc4b07ce57337f5868f8c61f68",
+      "tokens": 539
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/Breadcrumbs.tsx",
+      "offset": 0,
+      "sha256": "f446c08595b2cc8e2662d5521d0966d0e52338940e9eb05ca6ffd6a79b67bc28",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/Sandpack/index.tsx",
+      "offset": 0,
+      "sha256": "e97cfd4625b1c89f0d84c172371c4ee6b42924af2db61fd7775c718fd0094dd6",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/CodeDiagram.tsx",
+      "offset": 0,
+      "sha256": "640e3f0cd1386b5012382fb71d9359acd78fd5e1ae853b02c167f8a6af5757f5",
+      "tokens": 338
+    },
+    {
+      "group": "ja",
+      "path": "imatrix/sources/react-ja/src/content/learn/reusing-logic-with-custom-hooks.md",
+      "offset": 3780,
+      "sha256": "550f1537db59aa59d7b3f53fbbdf88497c5511d881d3257ec73e7b8362e89228",
+      "tokens": 539
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/examples/llama-eval/agentic_eval.py",
+      "offset": 7560,
+      "sha256": "6d876a8115c14947fe41ef4ff317796fa13595698d31ec37b16a7dfe688b123f",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/Link.tsx",
+      "offset": 0,
+      "sha256": "dd03c74710673d7e283bb6a250d4368e4267f32767069c97890ab8e50959594b",
+      "tokens": 463
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Database/Eloquent/Concerns/HasAttributes.php",
+      "offset": 4320,
+      "sha256": "190de66ff311cc1eb92090430b411ba0a20a0a97b2901dae069a5d908762819e",
+      "tokens": 540
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/tests/Validation/ValidationForEachTest.php",
+      "offset": 2160,
+      "sha256": "aad07fe4d8f8c08f6d0d84a3a4044dde279d38794a6050eb45e08db5aa5fd633",
+      "tokens": 540
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/tools/server/tests/unit/test_completion.py",
+      "offset": 8640,
+      "sha256": "1e5aede049f33fbb4bae826615ad62e7759304b3245ec2191262e490b1c26fe4",
+      "tokens": 539
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/examples/llama-eval/agentic_eval.py",
+      "offset": 4320,
+      "sha256": "efec922565cceebb212ccfa083b07e9109cf85aa92e4b4eadc1cc54ec5ed1d15",
+      "tokens": 540
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Support/Facades/Bus.php",
+      "offset": 0,
+      "sha256": "c163e8bfc2bfd77c3298a3e98998acab3d400e1129596f22db627109194596ce",
+      "tokens": 540
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Foundation/Exceptions/views/layout.blade.php",
+      "offset": 0,
+      "sha256": "2015c691f0feb3d16ec6c6a8c62a0563b45f991cd1299e7efe73b528a8589ab4",
+      "tokens": 334
+    },
+    {
+      "group": "ja",
+      "path": "imatrix/sources/react-ja/src/content/learn/lifecycle-of-reactive-effects.md",
+      "offset": 11880,
+      "sha256": "51778935da2e12dee0ca9eb1f7f494239f8f1e39602f2db23ce55ad0b2da706e",
+      "tokens": 540
+    },
+    {
+      "group": "en",
+      "path": "llama.cpp/tools/server/tests/README.md",
+      "offset": 0,
+      "sha256": "466fcde96f88371bb253e1a79ffef1d207347f987afc634a986dd540ef1c9ee4",
+      "tokens": 540
+    },
+    {
+      "group": "ja",
+      "path": "imatrix/sources/react-ja/src/content/learn/choosing-the-state-structure.md",
+      "offset": 1620,
+      "sha256": "653e84196d2b3fa69f0d1becee6823637fef30eee2f3a86486733998a189a535",
+      "tokens": 42
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/Layout/SidebarNav/SidebarNav.tsx",
+      "offset": 0,
+      "sha256": "f7093a3711725d999ba927f55ee6b94ef27725019f5c11abbb3a502f3523a6fe",
+      "tokens": 494
+    },
+    {
+      "group": "en",
+      "path": "llama.cpp/docs/development/parsing.md",
+      "offset": 540,
+      "sha256": "e7e23d95a9155280bd511ae867915dadf62f0157a8551ff6c87854862e8d1a2a",
+      "tokens": 540
+    },
+    {
+      "group": "ja",
+      "path": "imatrix/sources/react-ja/src/content/learn/managing-state.md",
+      "offset": 2160,
+      "sha256": "a29fe7ebbdd0881b72daafdd8b75f951351cee758d13471dceb6d778a93e1960",
+      "tokens": 540
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/tools/server/tests/unit/test_compat_oai_responses.py",
+      "offset": 1080,
+      "sha256": "e166126488cc41358c2b6526f98d6f5ea050409c5a3b352a1e073a66d68b7893",
+      "tokens": 540
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/tools/server/tests/utils.py",
+      "offset": 3240,
+      "sha256": "1996672168f43458234cd45799e063d248f7c96e1888377940bac866c63c0769",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/DocsFooter.tsx",
+      "offset": 0,
+      "sha256": "62dbf36f7b35ad9f5eddc5254b8db795c46c05e9d815b5e08b8a4014c4cb6068",
+      "tokens": 540
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Queue/DatabaseQueue.php",
+      "offset": 3240,
+      "sha256": "8f6ad95ed3cc4b843360d0aae3f8d11945b39a56edb556d350bec5f4d7178fc5",
+      "tokens": 353
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Support/Number.php",
+      "offset": 2700,
+      "sha256": "1496a5b2abf5f2562139e94d53998d0f564fcdf999ea2d4d0672358bf9989bd5",
+      "tokens": 540
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/tools/server/tests/unit/test_completion.py",
+      "offset": 1620,
+      "sha256": "6978d9a29dd05d093cac61f88073984b4ba1aec13cae6c59e0b4e7f754ba74fb",
+      "tokens": 540
+    },
+    {
+      "group": "en",
+      "path": "llama.cpp/docs/development/HOWTO-add-model.md",
+      "offset": 2700,
+      "sha256": "c6dedafc87cf13ce5c383dcea6023c6348f83609ce4d70654e789765e93fb851",
+      "tokens": 540
+    },
+    {
+      "group": "en",
+      "path": "llama.cpp/docs/build.md",
+      "offset": 5400,
+      "sha256": "a313a7953e4128e8622748a93dce6b84690d5a3b0eba03811c585fe51e9626aa",
+      "tokens": 539
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Support/Facades/Schema.php",
+      "offset": 540,
+      "sha256": "bfc9b49aa066089e74ed0f3201d18fc1db32f5e071e5c9c7a8f9b9f0d8a41649",
+      "tokens": 386
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/tools/server/tests/utils.py",
+      "offset": 0,
+      "sha256": "4e12bc4bacc25fd1e80a50b2c3723fbadb66c774d461537773c9fd15fc1e4aa7",
+      "tokens": 539
+    },
+    {
+      "group": "en",
+      "path": "llama.cpp/docs/build.md",
+      "offset": 3240,
+      "sha256": "c15b338b6a0ae413be5afffbfe75e96cec4b18a9eb6d24369596f18b05127cb5",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/Layout/Sidebar/SidebarRouteTree.tsx",
+      "offset": 0,
+      "sha256": "0eccd7d0d38bd28673a02a3e121884e6e9c4c20396c3cc264c3b2e84b63273b2",
+      "tokens": 540
+    },
+    {
+      "group": "ja",
+      "path": "imatrix/sources/react-ja/src/content/learn/extracting-state-logic-into-a-reducer.md",
+      "offset": 13500,
+      "sha256": "5b81e7bb093dbace32ef8d7f496bb4fd832c5d46980f5508cb29ca14ea0789fd",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/Sandpack/DownloadButton.tsx",
+      "offset": 0,
+      "sha256": "2a1fba64cd057cb4dfe2173ede665416a952ecbb7cb8ac6602859cf4bc6e4191",
+      "tokens": 540
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/Button.tsx",
+      "offset": 0,
+      "sha256": "98bf583e91de428bf4d5c91bcf95ec02b2af7f0b1775dea162d5c43777c6b582",
+      "tokens": 318
+    },
+    {
+      "group": "tsx",
+      "path": "imatrix/sources/react-ja/src/components/MDX/SandpackWithHTMLOutput.tsx",
+      "offset": 0,
+      "sha256": "1e7f674be646cad0a7ffe4957c2eb4a8a01e61b32dcf1e1a6b9be105a61a1785",
+      "tokens": 540
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/tests/Validation/ValidationExceptionTest.php",
+      "offset": 0,
+      "sha256": "9f198e7afe1d14fe33ff0c912f3ccb691a38427dc476a627e6637cabbc75962c",
+      "tokens": 540
+    },
+    {
+      "group": "php",
+      "path": "imatrix/sources/laravel/src/Illuminate/Database/Schema/Grammars/SQLiteGrammar.php",
+      "offset": 5400,
+      "sha256": "5c99583c11901458ed0cea4badc77ffe8561afd30ee3b398604eeae030f2de3a",
+      "tokens": 538
+    },
+    {
+      "group": "ja",
+      "path": "imatrix/sources/react-ja/src/content/learn/responding-to-events.md",
+      "offset": 4860,
+      "sha256": "c434fa9888246c004b5b4beaca3068cef86731c6a53d2fc370503fb8c770f334",
+      "tokens": 540
+    },
+    {
+      "group": "python",
+      "path": "llama.cpp/tools/server/tests/unit/test_tools_builtin.py",
+      "offset": 2160,
+      "sha256": "b728355dc2992d4452858ab18c34326edff5fe5fc7f192c08c983422aaea39ec",
+      "tokens": 539
+    },
+    {
+      "group": "ja",
+      "path": "imatrix/sources/react-ja/src/content/learn/managing-state.md",
+      "offset": 0,
+      "sha256": "67a999d77919bb90fb3891fa1b5f45177ef6157f931e1d00014e51986c727b4c",
+      "tokens": 540
+    }
+  ],
+  "tokens": 65771,
+  "sha256": "e9389b3c9783d48430f67a84d4b55b11301eaedce320b226c37f962507329238"
+}

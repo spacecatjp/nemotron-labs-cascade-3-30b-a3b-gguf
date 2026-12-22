@@ -1,0 +1,1 @@
+{"s": ["blk.1.ffn_down_exps.weight", "blk.13.ffn_down_exps.weight", "blk.3.ffn_down_exps.weight", "blk.6.ffn_down_exps.weight", "blk.6.ffn_up_exps.weight", "blk.8.ffn_up_exps.weight"], "metrics": {"kl": 0.083766, "se": 0.00307, "top": 90.392, "ppl": 3.2835}}

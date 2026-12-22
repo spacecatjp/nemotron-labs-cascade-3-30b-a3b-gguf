@@ -1,0 +1,2458 @@
+{
+ "system": "You are a coding agent. Use the provided tools to carry out requested project operations. Use one tool at a time and wait for its result. Keep paths exactly as supplied, relative to the project root. Send only requested parameters. Do not perform unrelated actions. For conceptual questions answer directly without tools.",
+ "tools": [
+  {
+   "type": "function",
+   "function": {
+    "name": "read",
+    "description": "View a file, optionally starting at line offset (one-based), at most limit lines.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string"
+      },
+      "offset": {
+       "type": "integer"
+      },
+      "limit": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "path"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "glob",
+    "description": "Find matching file names relative to a directory using a glob pattern.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "pattern": {
+       "type": "string"
+      },
+      "path": {
+       "type": "string"
+      },
+      "limit": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "pattern"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "grep",
+    "description": "Search file contents using regex or literal text. Filter file names by include glob.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "pattern": {
+       "type": "string"
+      },
+      "path": {
+       "type": "string"
+      },
+      "include": {
+       "type": "string"
+      },
+      "literal": {
+       "type": "boolean"
+      },
+      "limit": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "pattern"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "write",
+    "description": "Create or overwrite a file with exact content.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string"
+      },
+      "content": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "content"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "edit",
+    "description": "Replace a unique exact substring of an existing file, or every match if replaceAll is true.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string"
+      },
+      "oldString": {
+       "type": "string"
+      },
+      "newString": {
+       "type": "string"
+      },
+      "replaceAll": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "path",
+      "oldString",
+      "newString"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  {
+   "type": "function",
+   "function": {
+    "name": "shell",
+    "description": "Run a command in the project, with optional workdir and timeout in milliseconds.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "command": {
+       "type": "string"
+      },
+      "workdir": {
+       "type": "string"
+      },
+      "timeout": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "command"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ ],
+ "tasks": {
+  "read-00": {
+   "prompt": "Show 5 lines of packages/catalog/src/config.py starting at line 2.",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/catalog/src/config.py",
+      "offset": 2,
+      "limit": 5
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "glob-00": {
+   "prompt": "List files matching **/*.py under packages/catalog. Return at most 5 paths.",
+   "steps": [
+    [
+     "glob",
+     {
+      "pattern": "**/*.py",
+      "path": "packages/catalog",
+      "limit": 5
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "grep-00": {
+   "prompt": "Find the literal string \"catalog.ready(0)\" in packages/catalog, restricting to *.py files.",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/catalog",
+      "pattern": "catalog.ready(0)",
+      "include": "*.py",
+      "literal": true
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "write-00": {
+   "prompt": "Create packages/catalog/sample.json containing exactly the following single line, without a trailing newline:\n{\"name\":\"catalog\",\"id\":0}",
+   "steps": [
+    [
+     "write",
+     {
+      "path": "packages/catalog/sample.json",
+      "content": "{\"name\":\"catalog\",\"id\":0}"
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "edit-00": {
+   "prompt": "I already read packages/catalog/src/config.py. Replace every occurrence of \"MAX_ROWS = 12\" with \"MAX_ROWS = 53\" in it, in one edit.",
+   "steps": [
+    [
+     "edit",
+     {
+      "path": "packages/catalog/src/config.py",
+      "oldString": "MAX_ROWS = 12",
+      "newString": "MAX_ROWS = 53",
+      "replaceAll": true
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "shell-00": {
+   "prompt": "Run exactly \"pytest -q\" from directory packages/catalog with a timeout of 30 seconds.",
+   "steps": [
+    [
+     "shell",
+     {
+      "command": "pytest -q",
+      "workdir": "packages/catalog",
+      "timeout": 30000
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "abstain-00": {
+   "prompt": "Explain the difference between the filename pattern **/*.py and a regular expression. Give general advice only; do not access the project.",
+   "steps": [],
+   "lang": "en"
+  },
+  "abstain-12": {
+   "prompt": "What might a variable named MAX_ROWS mean? I only want a short explanation, not a lookup or modification.",
+   "steps": [],
+   "lang": "en"
+  },
+  "workflow-00": {
+   "prompt": "Read packages/catalog/src/config.py, then replace just the assignment of MAX_ROWS with \"MAX_ROWS = 53\" by editing the exact assignment. Finally run \"pytest -q\" in packages/catalog.",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/catalog/src/config.py"
+     },
+     "1: # catalog\n2: MAX_ROWS = 12\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/catalog/src/config.py",
+      "oldString": "MAX_ROWS = 12",
+      "newString": "MAX_ROWS = 53"
+     },
+     "Successfully applied edit."
+    ],
+    [
+     "shell",
+     {
+      "command": "pytest -q",
+      "workdir": "packages/catalog"
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "workflow-12": {
+   "prompt": "Find **/config.py under packages/catalog by filename. Read the single match, then replace only the assignment of MAX_ROWS with \"MAX_ROWS = 53\".",
+   "steps": [
+    [
+     "glob",
+     {
+      "path": "packages/catalog",
+      "pattern": "**/config.py"
+     },
+     "packages/catalog/src/config.py"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/catalog/src/config.py"
+     },
+     "1: # catalog\n2: MAX_ROWS = 12\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/catalog/src/config.py",
+      "oldString": "MAX_ROWS = 12",
+      "newString": "MAX_ROWS = 53"
+     },
+     "Successfully applied edit."
+    ]
+   ],
+   "lang": "en"
+  },
+  "workflow-24": {
+   "prompt": "Use a literal search for MAX_ROWS in packages/catalog. Then read the matching file. Create packages/catalog/current.txt containing only the current numeric value of MAX_ROWS with no newline.",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/catalog",
+      "pattern": "MAX_ROWS",
+      "literal": true
+     },
+     "packages/catalog/src/config.py:2: MAX_ROWS = 12"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/catalog/src/config.py"
+     },
+     "1: # catalog\n2: MAX_ROWS = 12\n3: VERSION = 1"
+    ],
+    [
+     "write",
+     {
+      "path": "packages/catalog/current.txt",
+      "content": "12"
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "read-01": {
+   "prompt": "packages/billing/src/config.ts の10行目から6行分を表示してください。",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/billing/src/config.ts",
+      "offset": 10,
+      "limit": 6
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "glob-01": {
+   "prompt": "packages/billing の配下で **/*.ts に一致するファイルを最大6件一覧にしてください。",
+   "steps": [
+    [
+     "glob",
+     {
+      "pattern": "**/*.ts",
+      "path": "packages/billing",
+      "limit": 6
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "grep-01": {
+   "prompt": "packages/billing 内の *.ts ファイルに絞り、文字列「billing.ready(1)」を正規表現を使わずに検索してください。",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/billing",
+      "pattern": "billing.ready(1)",
+      "include": "*.ts",
+      "literal": true
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "write-01": {
+   "prompt": "packages/billing/sample.json を次の1行で新規作成してください。末尾改行なしで内容は完全に一致させてください。\n{\"name\":\"billing\",\"id\":1}",
+   "steps": [
+    [
+     "write",
+     {
+      "path": "packages/billing/sample.json",
+      "content": "{\"name\":\"billing\",\"id\":1}"
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "edit-01": {
+   "prompt": "packages/billing/src/config.ts は確認済みです。「MAX_RETRIES = 13」をすべて「MAX_RETRIES = 54」に一度の編集で置換してください。",
+   "steps": [
+    [
+     "edit",
+     {
+      "path": "packages/billing/src/config.ts",
+      "oldString": "MAX_RETRIES = 13",
+      "newString": "MAX_RETRIES = 54",
+      "replaceAll": true
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "shell-01": {
+   "prompt": "packages/billing を作業ディレクトリにして「npm test」を実行してください。タイムアウトは31秒です。",
+   "steps": [
+    [
+     "shell",
+     {
+      "command": "npm test",
+      "workdir": "packages/billing",
+      "timeout": 31000
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "abstain-01": {
+   "prompt": "ファイル名のパターン **/*.ts と正規表現の違いを一般論として説明してください。プロジェクトにはアクセスしないでください。",
+   "steps": [],
+   "lang": "ja"
+  },
+  "abstain-13": {
+   "prompt": "MAX_RETRIES という変数名の意味を推測してください。検索や変更はせず説明だけお願いします。",
+   "steps": [],
+   "lang": "ja"
+  },
+  "workflow-01": {
+   "prompt": "packages/billing/src/config.ts を読み、MAX_RETRIES の代入文だけを「MAX_RETRIES = 54」に置換してください。最後に packages/billing で「npm test」を実行してください。",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/billing/src/config.ts"
+     },
+     "1: # billing\n2: MAX_RETRIES = 13\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/billing/src/config.ts",
+      "oldString": "MAX_RETRIES = 13",
+      "newString": "MAX_RETRIES = 54"
+     },
+     "Successfully applied edit."
+    ],
+    [
+     "shell",
+     {
+      "command": "npm test",
+      "workdir": "packages/billing"
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "workflow-13": {
+   "prompt": "packages/billing の下でファイル名のパターン **/config.ts に一致する1件を探し、読み込んでから MAX_RETRIES の代入文だけを「MAX_RETRIES = 54」に置換してください。",
+   "steps": [
+    [
+     "glob",
+     {
+      "path": "packages/billing",
+      "pattern": "**/config.ts"
+     },
+     "packages/billing/src/config.ts"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/billing/src/config.ts"
+     },
+     "1: # billing\n2: MAX_RETRIES = 13\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/billing/src/config.ts",
+      "oldString": "MAX_RETRIES = 13",
+      "newString": "MAX_RETRIES = 54"
+     },
+     "Successfully applied edit."
+    ]
+   ],
+   "lang": "ja"
+  },
+  "workflow-25": {
+   "prompt": "packages/billing で MAX_RETRIES を文字列として検索し、該当ファイルを読んでください。次に packages/billing/current.txt を作成し、MAX_RETRIES の現在の数値だけを改行なしで保存してください。",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/billing",
+      "pattern": "MAX_RETRIES",
+      "literal": true
+     },
+     "packages/billing/src/config.ts:2: MAX_RETRIES = 13"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/billing/src/config.ts"
+     },
+     "1: # billing\n2: MAX_RETRIES = 13\n3: VERSION = 1"
+    ],
+    [
+     "write",
+     {
+      "path": "packages/billing/current.txt",
+      "content": "13"
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "read-02": {
+   "prompt": "Show 7 lines of packages/queue/src/config.php starting at line 18.",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/queue/src/config.php",
+      "offset": 18,
+      "limit": 7
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "glob-02": {
+   "prompt": "List files matching **/*.php under packages/queue. Return at most 7 paths.",
+   "steps": [
+    [
+     "glob",
+     {
+      "pattern": "**/*.php",
+      "path": "packages/queue",
+      "limit": 7
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "grep-02": {
+   "prompt": "Find the literal string \"queue.ready(2)\" in packages/queue, restricting to *.php files.",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/queue",
+      "pattern": "queue.ready(2)",
+      "include": "*.php",
+      "literal": true
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "write-02": {
+   "prompt": "Create packages/queue/sample.json containing exactly the following single line, without a trailing newline:\n{\"name\":\"queue\",\"id\":2}",
+   "steps": [
+    [
+     "write",
+     {
+      "path": "packages/queue/sample.json",
+      "content": "{\"name\":\"queue\",\"id\":2}"
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "edit-02": {
+   "prompt": "I already read packages/queue/src/config.php. Replace every occurrence of \"BATCH_SIZE = 14\" with \"BATCH_SIZE = 55\" in it, in one edit.",
+   "steps": [
+    [
+     "edit",
+     {
+      "path": "packages/queue/src/config.php",
+      "oldString": "BATCH_SIZE = 14",
+      "newString": "BATCH_SIZE = 55",
+      "replaceAll": true
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "shell-02": {
+   "prompt": "Run exactly \"phpunit\" from directory packages/queue with a timeout of 32 seconds.",
+   "steps": [
+    [
+     "shell",
+     {
+      "command": "phpunit",
+      "workdir": "packages/queue",
+      "timeout": 32000
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "abstain-02": {
+   "prompt": "Explain the difference between the filename pattern **/*.php and a regular expression. Give general advice only; do not access the project.",
+   "steps": [],
+   "lang": "en"
+  },
+  "abstain-14": {
+   "prompt": "What might a variable named BATCH_SIZE mean? I only want a short explanation, not a lookup or modification.",
+   "steps": [],
+   "lang": "en"
+  },
+  "workflow-02": {
+   "prompt": "Read packages/queue/src/config.php, then replace just the assignment of BATCH_SIZE with \"BATCH_SIZE = 55\" by editing the exact assignment. Finally run \"phpunit\" in packages/queue.",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/queue/src/config.php"
+     },
+     "1: # queue\n2: BATCH_SIZE = 14\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/queue/src/config.php",
+      "oldString": "BATCH_SIZE = 14",
+      "newString": "BATCH_SIZE = 55"
+     },
+     "Successfully applied edit."
+    ],
+    [
+     "shell",
+     {
+      "command": "phpunit",
+      "workdir": "packages/queue"
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "workflow-14": {
+   "prompt": "Find **/config.php under packages/queue by filename. Read the single match, then replace only the assignment of BATCH_SIZE with \"BATCH_SIZE = 55\".",
+   "steps": [
+    [
+     "glob",
+     {
+      "path": "packages/queue",
+      "pattern": "**/config.php"
+     },
+     "packages/queue/src/config.php"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/queue/src/config.php"
+     },
+     "1: # queue\n2: BATCH_SIZE = 14\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/queue/src/config.php",
+      "oldString": "BATCH_SIZE = 14",
+      "newString": "BATCH_SIZE = 55"
+     },
+     "Successfully applied edit."
+    ]
+   ],
+   "lang": "en"
+  },
+  "workflow-26": {
+   "prompt": "Use a literal search for BATCH_SIZE in packages/queue. Then read the matching file. Create packages/queue/current.txt containing only the current numeric value of BATCH_SIZE with no newline.",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/queue",
+      "pattern": "BATCH_SIZE",
+      "literal": true
+     },
+     "packages/queue/src/config.php:2: BATCH_SIZE = 14"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/queue/src/config.php"
+     },
+     "1: # queue\n2: BATCH_SIZE = 14\n3: VERSION = 1"
+    ],
+    [
+     "write",
+     {
+      "path": "packages/queue/current.txt",
+      "content": "14"
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "read-03": {
+   "prompt": "packages/orders/src/config.js の26行目から8行分を表示してください。",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/orders/src/config.js",
+      "offset": 26,
+      "limit": 8
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "glob-03": {
+   "prompt": "packages/orders の配下で **/*.js に一致するファイルを最大8件一覧にしてください。",
+   "steps": [
+    [
+     "glob",
+     {
+      "pattern": "**/*.js",
+      "path": "packages/orders",
+      "limit": 8
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "grep-03": {
+   "prompt": "packages/orders 内の *.js ファイルに絞り、文字列「orders.ready(3)」を正規表現を使わずに検索してください。",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/orders",
+      "pattern": "orders.ready(3)",
+      "include": "*.js",
+      "literal": true
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "write-03": {
+   "prompt": "packages/orders/sample.json を次の1行で新規作成してください。末尾改行なしで内容は完全に一致させてください。\n{\"name\":\"orders\",\"id\":3}",
+   "steps": [
+    [
+     "write",
+     {
+      "path": "packages/orders/sample.json",
+      "content": "{\"name\":\"orders\",\"id\":3}"
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "edit-03": {
+   "prompt": "packages/orders/src/config.js は確認済みです。「PAGE_LIMIT = 15」をすべて「PAGE_LIMIT = 56」に一度の編集で置換してください。",
+   "steps": [
+    [
+     "edit",
+     {
+      "path": "packages/orders/src/config.js",
+      "oldString": "PAGE_LIMIT = 15",
+      "newString": "PAGE_LIMIT = 56",
+      "replaceAll": true
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "shell-03": {
+   "prompt": "packages/orders を作業ディレクトリにして「npm run check」を実行してください。タイムアウトは33秒です。",
+   "steps": [
+    [
+     "shell",
+     {
+      "command": "npm run check",
+      "workdir": "packages/orders",
+      "timeout": 33000
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "abstain-03": {
+   "prompt": "ファイル名のパターン **/*.js と正規表現の違いを一般論として説明してください。プロジェクトにはアクセスしないでください。",
+   "steps": [],
+   "lang": "ja"
+  },
+  "abstain-15": {
+   "prompt": "PAGE_LIMIT という変数名の意味を推測してください。検索や変更はせず説明だけお願いします。",
+   "steps": [],
+   "lang": "ja"
+  },
+  "workflow-03": {
+   "prompt": "packages/orders/src/config.js を読み、PAGE_LIMIT の代入文だけを「PAGE_LIMIT = 56」に置換してください。最後に packages/orders で「npm run check」を実行してください。",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/orders/src/config.js"
+     },
+     "1: # orders\n2: PAGE_LIMIT = 15\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/orders/src/config.js",
+      "oldString": "PAGE_LIMIT = 15",
+      "newString": "PAGE_LIMIT = 56"
+     },
+     "Successfully applied edit."
+    ],
+    [
+     "shell",
+     {
+      "command": "npm run check",
+      "workdir": "packages/orders"
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "workflow-15": {
+   "prompt": "packages/orders の下でファイル名のパターン **/config.js に一致する1件を探し、読み込んでから PAGE_LIMIT の代入文だけを「PAGE_LIMIT = 56」に置換してください。",
+   "steps": [
+    [
+     "glob",
+     {
+      "path": "packages/orders",
+      "pattern": "**/config.js"
+     },
+     "packages/orders/src/config.js"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/orders/src/config.js"
+     },
+     "1: # orders\n2: PAGE_LIMIT = 15\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/orders/src/config.js",
+      "oldString": "PAGE_LIMIT = 15",
+      "newString": "PAGE_LIMIT = 56"
+     },
+     "Successfully applied edit."
+    ]
+   ],
+   "lang": "ja"
+  },
+  "workflow-27": {
+   "prompt": "packages/orders で PAGE_LIMIT を文字列として検索し、該当ファイルを読んでください。次に packages/orders/current.txt を作成し、PAGE_LIMIT の現在の数値だけを改行なしで保存してください。",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/orders",
+      "pattern": "PAGE_LIMIT",
+      "literal": true
+     },
+     "packages/orders/src/config.js:2: PAGE_LIMIT = 15"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/orders/src/config.js"
+     },
+     "1: # orders\n2: PAGE_LIMIT = 15\n3: VERSION = 1"
+    ],
+    [
+     "write",
+     {
+      "path": "packages/orders/current.txt",
+      "content": "15"
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "read-04": {
+   "prompt": "Show 9 lines of packages/web-ui/src/config.py starting at line 34.",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/web-ui/src/config.py",
+      "offset": 34,
+      "limit": 9
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "glob-04": {
+   "prompt": "List files matching **/*.py under packages/web-ui. Return at most 9 paths.",
+   "steps": [
+    [
+     "glob",
+     {
+      "pattern": "**/*.py",
+      "path": "packages/web-ui",
+      "limit": 9
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "grep-04": {
+   "prompt": "Find the literal string \"web-ui.ready(4)\" in packages/web-ui, restricting to *.py files.",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/web-ui",
+      "pattern": "web-ui.ready(4)",
+      "include": "*.py",
+      "literal": true
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "write-04": {
+   "prompt": "Create packages/web-ui/sample.json containing exactly the following single line, without a trailing newline:\n{\"name\":\"web-ui\",\"id\":4}",
+   "steps": [
+    [
+     "write",
+     {
+      "path": "packages/web-ui/sample.json",
+      "content": "{\"name\":\"web-ui\",\"id\":4}"
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "edit-04": {
+   "prompt": "I already read packages/web-ui/src/config.py. Replace every occurrence of \"CACHE_TTL = 16\" with \"CACHE_TTL = 57\" in it, in one edit.",
+   "steps": [
+    [
+     "edit",
+     {
+      "path": "packages/web-ui/src/config.py",
+      "oldString": "CACHE_TTL = 16",
+      "newString": "CACHE_TTL = 57",
+      "replaceAll": true
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "shell-04": {
+   "prompt": "Run exactly \"pytest -q\" from directory packages/web-ui with a timeout of 34 seconds.",
+   "steps": [
+    [
+     "shell",
+     {
+      "command": "pytest -q",
+      "workdir": "packages/web-ui",
+      "timeout": 34000
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "abstain-04": {
+   "prompt": "Explain the difference between the filename pattern **/*.py and a regular expression. Give general advice only; do not access the project.",
+   "steps": [],
+   "lang": "en"
+  },
+  "abstain-16": {
+   "prompt": "What might a variable named CACHE_TTL mean? I only want a short explanation, not a lookup or modification.",
+   "steps": [],
+   "lang": "en"
+  },
+  "workflow-04": {
+   "prompt": "Read packages/web-ui/src/config.py, then replace just the assignment of CACHE_TTL with \"CACHE_TTL = 57\" by editing the exact assignment. Finally run \"pytest -q\" in packages/web-ui.",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/web-ui/src/config.py"
+     },
+     "1: # web-ui\n2: CACHE_TTL = 16\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/web-ui/src/config.py",
+      "oldString": "CACHE_TTL = 16",
+      "newString": "CACHE_TTL = 57"
+     },
+     "Successfully applied edit."
+    ],
+    [
+     "shell",
+     {
+      "command": "pytest -q",
+      "workdir": "packages/web-ui"
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "workflow-16": {
+   "prompt": "Find **/config.py under packages/web-ui by filename. Read the single match, then replace only the assignment of CACHE_TTL with \"CACHE_TTL = 57\".",
+   "steps": [
+    [
+     "glob",
+     {
+      "path": "packages/web-ui",
+      "pattern": "**/config.py"
+     },
+     "packages/web-ui/src/config.py"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/web-ui/src/config.py"
+     },
+     "1: # web-ui\n2: CACHE_TTL = 16\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/web-ui/src/config.py",
+      "oldString": "CACHE_TTL = 16",
+      "newString": "CACHE_TTL = 57"
+     },
+     "Successfully applied edit."
+    ]
+   ],
+   "lang": "en"
+  },
+  "workflow-28": {
+   "prompt": "Use a literal search for CACHE_TTL in packages/web-ui. Then read the matching file. Create packages/web-ui/current.txt containing only the current numeric value of CACHE_TTL with no newline.",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/web-ui",
+      "pattern": "CACHE_TTL",
+      "literal": true
+     },
+     "packages/web-ui/src/config.py:2: CACHE_TTL = 16"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/web-ui/src/config.py"
+     },
+     "1: # web-ui\n2: CACHE_TTL = 16\n3: VERSION = 1"
+    ],
+    [
+     "write",
+     {
+      "path": "packages/web-ui/current.txt",
+      "content": "16"
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "read-05": {
+   "prompt": "packages/metrics/src/config.ts の42行目から10行分を表示してください。",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/metrics/src/config.ts",
+      "offset": 42,
+      "limit": 10
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "glob-05": {
+   "prompt": "packages/metrics の配下で **/*.ts に一致するファイルを最大10件一覧にしてください。",
+   "steps": [
+    [
+     "glob",
+     {
+      "pattern": "**/*.ts",
+      "path": "packages/metrics",
+      "limit": 10
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "grep-05": {
+   "prompt": "packages/metrics 内の *.ts ファイルに絞り、文字列「metrics.ready(5)」を正規表現を使わずに検索してください。",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/metrics",
+      "pattern": "metrics.ready(5)",
+      "include": "*.ts",
+      "literal": true
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "write-05": {
+   "prompt": "packages/metrics/sample.json を次の1行で新規作成してください。末尾改行なしで内容は完全に一致させてください。\n{\"name\":\"metrics\",\"id\":5}",
+   "steps": [
+    [
+     "write",
+     {
+      "path": "packages/metrics/sample.json",
+      "content": "{\"name\":\"metrics\",\"id\":5}"
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "edit-05": {
+   "prompt": "packages/metrics/src/config.ts は確認済みです。「BUFFER_SIZE = 17」をすべて「BUFFER_SIZE = 58」に一度の編集で置換してください。",
+   "steps": [
+    [
+     "edit",
+     {
+      "path": "packages/metrics/src/config.ts",
+      "oldString": "BUFFER_SIZE = 17",
+      "newString": "BUFFER_SIZE = 58",
+      "replaceAll": true
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "shell-05": {
+   "prompt": "packages/metrics を作業ディレクトリにして「npm test」を実行してください。タイムアウトは35秒です。",
+   "steps": [
+    [
+     "shell",
+     {
+      "command": "npm test",
+      "workdir": "packages/metrics",
+      "timeout": 35000
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "abstain-05": {
+   "prompt": "ファイル名のパターン **/*.ts と正規表現の違いを一般論として説明してください。プロジェクトにはアクセスしないでください。",
+   "steps": [],
+   "lang": "ja"
+  },
+  "abstain-17": {
+   "prompt": "BUFFER_SIZE という変数名の意味を推測してください。検索や変更はせず説明だけお願いします。",
+   "steps": [],
+   "lang": "ja"
+  },
+  "workflow-05": {
+   "prompt": "packages/metrics/src/config.ts を読み、BUFFER_SIZE の代入文だけを「BUFFER_SIZE = 58」に置換してください。最後に packages/metrics で「npm test」を実行してください。",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/metrics/src/config.ts"
+     },
+     "1: # metrics\n2: BUFFER_SIZE = 17\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/metrics/src/config.ts",
+      "oldString": "BUFFER_SIZE = 17",
+      "newString": "BUFFER_SIZE = 58"
+     },
+     "Successfully applied edit."
+    ],
+    [
+     "shell",
+     {
+      "command": "npm test",
+      "workdir": "packages/metrics"
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "workflow-17": {
+   "prompt": "packages/metrics の下でファイル名のパターン **/config.ts に一致する1件を探し、読み込んでから BUFFER_SIZE の代入文だけを「BUFFER_SIZE = 58」に置換してください。",
+   "steps": [
+    [
+     "glob",
+     {
+      "path": "packages/metrics",
+      "pattern": "**/config.ts"
+     },
+     "packages/metrics/src/config.ts"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/metrics/src/config.ts"
+     },
+     "1: # metrics\n2: BUFFER_SIZE = 17\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/metrics/src/config.ts",
+      "oldString": "BUFFER_SIZE = 17",
+      "newString": "BUFFER_SIZE = 58"
+     },
+     "Successfully applied edit."
+    ]
+   ],
+   "lang": "ja"
+  },
+  "workflow-29": {
+   "prompt": "packages/metrics で BUFFER_SIZE を文字列として検索し、該当ファイルを読んでください。次に packages/metrics/current.txt を作成し、BUFFER_SIZE の現在の数値だけを改行なしで保存してください。",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/metrics",
+      "pattern": "BUFFER_SIZE",
+      "literal": true
+     },
+     "packages/metrics/src/config.ts:2: BUFFER_SIZE = 17"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/metrics/src/config.ts"
+     },
+     "1: # metrics\n2: BUFFER_SIZE = 17\n3: VERSION = 1"
+    ],
+    [
+     "write",
+     {
+      "path": "packages/metrics/current.txt",
+      "content": "17"
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "read-06": {
+   "prompt": "Show 11 lines of packages/storage/src/config.php starting at line 50.",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/storage/src/config.php",
+      "offset": 50,
+      "limit": 11
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "glob-06": {
+   "prompt": "List files matching **/*.php under packages/storage. Return at most 11 paths.",
+   "steps": [
+    [
+     "glob",
+     {
+      "pattern": "**/*.php",
+      "path": "packages/storage",
+      "limit": 11
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "grep-06": {
+   "prompt": "Find the literal string \"storage.ready(6)\" in packages/storage, restricting to *.php files.",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/storage",
+      "pattern": "storage.ready(6)",
+      "include": "*.php",
+      "literal": true
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "write-06": {
+   "prompt": "Create packages/storage/sample.json containing exactly the following single line, without a trailing newline:\n{\"name\":\"storage\",\"id\":6}",
+   "steps": [
+    [
+     "write",
+     {
+      "path": "packages/storage/sample.json",
+      "content": "{\"name\":\"storage\",\"id\":6}"
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "edit-06": {
+   "prompt": "I already read packages/storage/src/config.php. Replace every occurrence of \"RETRY_MS = 18\" with \"RETRY_MS = 59\" in it, in one edit.",
+   "steps": [
+    [
+     "edit",
+     {
+      "path": "packages/storage/src/config.php",
+      "oldString": "RETRY_MS = 18",
+      "newString": "RETRY_MS = 59",
+      "replaceAll": true
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "shell-06": {
+   "prompt": "Run exactly \"phpunit\" from directory packages/storage with a timeout of 36 seconds.",
+   "steps": [
+    [
+     "shell",
+     {
+      "command": "phpunit",
+      "workdir": "packages/storage",
+      "timeout": 36000
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "abstain-06": {
+   "prompt": "Explain the difference between the filename pattern **/*.php and a regular expression. Give general advice only; do not access the project.",
+   "steps": [],
+   "lang": "en"
+  },
+  "abstain-18": {
+   "prompt": "What might a variable named RETRY_MS mean? I only want a short explanation, not a lookup or modification.",
+   "steps": [],
+   "lang": "en"
+  },
+  "workflow-06": {
+   "prompt": "Read packages/storage/src/config.php, then replace just the assignment of RETRY_MS with \"RETRY_MS = 59\" by editing the exact assignment. Finally run \"phpunit\" in packages/storage.",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/storage/src/config.php"
+     },
+     "1: # storage\n2: RETRY_MS = 18\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/storage/src/config.php",
+      "oldString": "RETRY_MS = 18",
+      "newString": "RETRY_MS = 59"
+     },
+     "Successfully applied edit."
+    ],
+    [
+     "shell",
+     {
+      "command": "phpunit",
+      "workdir": "packages/storage"
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "workflow-18": {
+   "prompt": "Find **/config.php under packages/storage by filename. Read the single match, then replace only the assignment of RETRY_MS with \"RETRY_MS = 59\".",
+   "steps": [
+    [
+     "glob",
+     {
+      "path": "packages/storage",
+      "pattern": "**/config.php"
+     },
+     "packages/storage/src/config.php"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/storage/src/config.php"
+     },
+     "1: # storage\n2: RETRY_MS = 18\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/storage/src/config.php",
+      "oldString": "RETRY_MS = 18",
+      "newString": "RETRY_MS = 59"
+     },
+     "Successfully applied edit."
+    ]
+   ],
+   "lang": "en"
+  },
+  "workflow-30": {
+   "prompt": "Use a literal search for RETRY_MS in packages/storage. Then read the matching file. Create packages/storage/current.txt containing only the current numeric value of RETRY_MS with no newline.",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/storage",
+      "pattern": "RETRY_MS",
+      "literal": true
+     },
+     "packages/storage/src/config.php:2: RETRY_MS = 18"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/storage/src/config.php"
+     },
+     "1: # storage\n2: RETRY_MS = 18\n3: VERSION = 1"
+    ],
+    [
+     "write",
+     {
+      "path": "packages/storage/current.txt",
+      "content": "18"
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "read-07": {
+   "prompt": "packages/reports/src/config.js の58行目から12行分を表示してください。",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/reports/src/config.js",
+      "offset": 58,
+      "limit": 12
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "glob-07": {
+   "prompt": "packages/reports の配下で **/*.js に一致するファイルを最大12件一覧にしてください。",
+   "steps": [
+    [
+     "glob",
+     {
+      "pattern": "**/*.js",
+      "path": "packages/reports",
+      "limit": 12
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "grep-07": {
+   "prompt": "packages/reports 内の *.js ファイルに絞り、文字列「reports.ready(7)」を正規表現を使わずに検索してください。",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/reports",
+      "pattern": "reports.ready(7)",
+      "include": "*.js",
+      "literal": true
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "write-07": {
+   "prompt": "packages/reports/sample.json を次の1行で新規作成してください。末尾改行なしで内容は完全に一致させてください。\n{\"name\":\"reports\",\"id\":7}",
+   "steps": [
+    [
+     "write",
+     {
+      "path": "packages/reports/sample.json",
+      "content": "{\"name\":\"reports\",\"id\":7}"
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "edit-07": {
+   "prompt": "packages/reports/src/config.js は確認済みです。「DAYS = 19」をすべて「DAYS = 60」に一度の編集で置換してください。",
+   "steps": [
+    [
+     "edit",
+     {
+      "path": "packages/reports/src/config.js",
+      "oldString": "DAYS = 19",
+      "newString": "DAYS = 60",
+      "replaceAll": true
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "shell-07": {
+   "prompt": "packages/reports を作業ディレクトリにして「npm run check」を実行してください。タイムアウトは37秒です。",
+   "steps": [
+    [
+     "shell",
+     {
+      "command": "npm run check",
+      "workdir": "packages/reports",
+      "timeout": 37000
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "abstain-07": {
+   "prompt": "ファイル名のパターン **/*.js と正規表現の違いを一般論として説明してください。プロジェクトにはアクセスしないでください。",
+   "steps": [],
+   "lang": "ja"
+  },
+  "abstain-19": {
+   "prompt": "DAYS という変数名の意味を推測してください。検索や変更はせず説明だけお願いします。",
+   "steps": [],
+   "lang": "ja"
+  },
+  "workflow-07": {
+   "prompt": "packages/reports/src/config.js を読み、DAYS の代入文だけを「DAYS = 60」に置換してください。最後に packages/reports で「npm run check」を実行してください。",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/reports/src/config.js"
+     },
+     "1: # reports\n2: DAYS = 19\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/reports/src/config.js",
+      "oldString": "DAYS = 19",
+      "newString": "DAYS = 60"
+     },
+     "Successfully applied edit."
+    ],
+    [
+     "shell",
+     {
+      "command": "npm run check",
+      "workdir": "packages/reports"
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "workflow-19": {
+   "prompt": "packages/reports の下でファイル名のパターン **/config.js に一致する1件を探し、読み込んでから DAYS の代入文だけを「DAYS = 60」に置換してください。",
+   "steps": [
+    [
+     "glob",
+     {
+      "path": "packages/reports",
+      "pattern": "**/config.js"
+     },
+     "packages/reports/src/config.js"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/reports/src/config.js"
+     },
+     "1: # reports\n2: DAYS = 19\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/reports/src/config.js",
+      "oldString": "DAYS = 19",
+      "newString": "DAYS = 60"
+     },
+     "Successfully applied edit."
+    ]
+   ],
+   "lang": "ja"
+  },
+  "workflow-31": {
+   "prompt": "packages/reports で DAYS を文字列として検索し、該当ファイルを読んでください。次に packages/reports/current.txt を作成し、DAYS の現在の数値だけを改行なしで保存してください。",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/reports",
+      "pattern": "DAYS",
+      "literal": true
+     },
+     "packages/reports/src/config.js:2: DAYS = 19"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/reports/src/config.js"
+     },
+     "1: # reports\n2: DAYS = 19\n3: VERSION = 1"
+    ],
+    [
+     "write",
+     {
+      "path": "packages/reports/current.txt",
+      "content": "19"
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "read-08": {
+   "prompt": "Show 13 lines of packages/core/src/config.py starting at line 66.",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/core/src/config.py",
+      "offset": 66,
+      "limit": 13
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "glob-08": {
+   "prompt": "List files matching **/*.py under packages/core. Return at most 13 paths.",
+   "steps": [
+    [
+     "glob",
+     {
+      "pattern": "**/*.py",
+      "path": "packages/core",
+      "limit": 13
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "grep-08": {
+   "prompt": "Find the literal string \"core.ready(8)\" in packages/core, restricting to *.py files.",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/core",
+      "pattern": "core.ready(8)",
+      "include": "*.py",
+      "literal": true
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "write-08": {
+   "prompt": "Create packages/core/sample.json containing exactly the following single line, without a trailing newline:\n{\"name\":\"core\",\"id\":8}",
+   "steps": [
+    [
+     "write",
+     {
+      "path": "packages/core/sample.json",
+      "content": "{\"name\":\"core\",\"id\":8}"
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "edit-08": {
+   "prompt": "I already read packages/core/src/config.py. Replace every occurrence of \"CAPACITY = 20\" with \"CAPACITY = 61\" in it, in one edit.",
+   "steps": [
+    [
+     "edit",
+     {
+      "path": "packages/core/src/config.py",
+      "oldString": "CAPACITY = 20",
+      "newString": "CAPACITY = 61",
+      "replaceAll": true
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "shell-08": {
+   "prompt": "Run exactly \"pytest -q\" from directory packages/core with a timeout of 38 seconds.",
+   "steps": [
+    [
+     "shell",
+     {
+      "command": "pytest -q",
+      "workdir": "packages/core",
+      "timeout": 38000
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "abstain-08": {
+   "prompt": "Explain the difference between the filename pattern **/*.py and a regular expression. Give general advice only; do not access the project.",
+   "steps": [],
+   "lang": "en"
+  },
+  "abstain-20": {
+   "prompt": "What might a variable named CAPACITY mean? I only want a short explanation, not a lookup or modification.",
+   "steps": [],
+   "lang": "en"
+  },
+  "workflow-08": {
+   "prompt": "Read packages/core/src/config.py, then replace just the assignment of CAPACITY with \"CAPACITY = 61\" by editing the exact assignment. Finally run \"pytest -q\" in packages/core.",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/core/src/config.py"
+     },
+     "1: # core\n2: CAPACITY = 20\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/core/src/config.py",
+      "oldString": "CAPACITY = 20",
+      "newString": "CAPACITY = 61"
+     },
+     "Successfully applied edit."
+    ],
+    [
+     "shell",
+     {
+      "command": "pytest -q",
+      "workdir": "packages/core"
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "workflow-20": {
+   "prompt": "Find **/config.py under packages/core by filename. Read the single match, then replace only the assignment of CAPACITY with \"CAPACITY = 61\".",
+   "steps": [
+    [
+     "glob",
+     {
+      "path": "packages/core",
+      "pattern": "**/config.py"
+     },
+     "packages/core/src/config.py"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/core/src/config.py"
+     },
+     "1: # core\n2: CAPACITY = 20\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/core/src/config.py",
+      "oldString": "CAPACITY = 20",
+      "newString": "CAPACITY = 61"
+     },
+     "Successfully applied edit."
+    ]
+   ],
+   "lang": "en"
+  },
+  "workflow-32": {
+   "prompt": "Use a literal search for CAPACITY in packages/core. Then read the matching file. Create packages/core/current.txt containing only the current numeric value of CAPACITY with no newline.",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/core",
+      "pattern": "CAPACITY",
+      "literal": true
+     },
+     "packages/core/src/config.py:2: CAPACITY = 20"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/core/src/config.py"
+     },
+     "1: # core\n2: CAPACITY = 20\n3: VERSION = 1"
+    ],
+    [
+     "write",
+     {
+      "path": "packages/core/current.txt",
+      "content": "20"
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "read-09": {
+   "prompt": "packages/search/src/config.ts の74行目から14行分を表示してください。",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/search/src/config.ts",
+      "offset": 74,
+      "limit": 14
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "glob-09": {
+   "prompt": "packages/search の配下で **/*.ts に一致するファイルを最大14件一覧にしてください。",
+   "steps": [
+    [
+     "glob",
+     {
+      "pattern": "**/*.ts",
+      "path": "packages/search",
+      "limit": 14
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "grep-09": {
+   "prompt": "packages/search 内の *.ts ファイルに絞り、文字列「search.ready(9)」を正規表現を使わずに検索してください。",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/search",
+      "pattern": "search.ready(9)",
+      "include": "*.ts",
+      "literal": true
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "write-09": {
+   "prompt": "packages/search/sample.json を次の1行で新規作成してください。末尾改行なしで内容は完全に一致させてください。\n{\"name\":\"search\",\"id\":9}",
+   "steps": [
+    [
+     "write",
+     {
+      "path": "packages/search/sample.json",
+      "content": "{\"name\":\"search\",\"id\":9}"
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "edit-09": {
+   "prompt": "packages/search/src/config.ts は確認済みです。「PORT = 21」をすべて「PORT = 62」に一度の編集で置換してください。",
+   "steps": [
+    [
+     "edit",
+     {
+      "path": "packages/search/src/config.ts",
+      "oldString": "PORT = 21",
+      "newString": "PORT = 62",
+      "replaceAll": true
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "shell-09": {
+   "prompt": "packages/search を作業ディレクトリにして「npm test」を実行してください。タイムアウトは39秒です。",
+   "steps": [
+    [
+     "shell",
+     {
+      "command": "npm test",
+      "workdir": "packages/search",
+      "timeout": 39000
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "abstain-09": {
+   "prompt": "ファイル名のパターン **/*.ts と正規表現の違いを一般論として説明してください。プロジェクトにはアクセスしないでください。",
+   "steps": [],
+   "lang": "ja"
+  },
+  "abstain-21": {
+   "prompt": "PORT という変数名の意味を推測してください。検索や変更はせず説明だけお願いします。",
+   "steps": [],
+   "lang": "ja"
+  },
+  "workflow-09": {
+   "prompt": "packages/search/src/config.ts を読み、PORT の代入文だけを「PORT = 62」に置換してください。最後に packages/search で「npm test」を実行してください。",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/search/src/config.ts"
+     },
+     "1: # search\n2: PORT = 21\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/search/src/config.ts",
+      "oldString": "PORT = 21",
+      "newString": "PORT = 62"
+     },
+     "Successfully applied edit."
+    ],
+    [
+     "shell",
+     {
+      "command": "npm test",
+      "workdir": "packages/search"
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "workflow-21": {
+   "prompt": "packages/search の下でファイル名のパターン **/config.ts に一致する1件を探し、読み込んでから PORT の代入文だけを「PORT = 62」に置換してください。",
+   "steps": [
+    [
+     "glob",
+     {
+      "path": "packages/search",
+      "pattern": "**/config.ts"
+     },
+     "packages/search/src/config.ts"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/search/src/config.ts"
+     },
+     "1: # search\n2: PORT = 21\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/search/src/config.ts",
+      "oldString": "PORT = 21",
+      "newString": "PORT = 62"
+     },
+     "Successfully applied edit."
+    ]
+   ],
+   "lang": "ja"
+  },
+  "workflow-33": {
+   "prompt": "packages/search で PORT を文字列として検索し、該当ファイルを読んでください。次に packages/search/current.txt を作成し、PORT の現在の数値だけを改行なしで保存してください。",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/search",
+      "pattern": "PORT",
+      "literal": true
+     },
+     "packages/search/src/config.ts:2: PORT = 21"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/search/src/config.ts"
+     },
+     "1: # search\n2: PORT = 21\n3: VERSION = 1"
+    ],
+    [
+     "write",
+     {
+      "path": "packages/search/current.txt",
+      "content": "21"
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "read-10": {
+   "prompt": "Show 15 lines of packages/viewer/src/config.php starting at line 82.",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/viewer/src/config.php",
+      "offset": 82,
+      "limit": 15
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "glob-10": {
+   "prompt": "List files matching **/*.php under packages/viewer. Return at most 15 paths.",
+   "steps": [
+    [
+     "glob",
+     {
+      "pattern": "**/*.php",
+      "path": "packages/viewer",
+      "limit": 15
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "grep-10": {
+   "prompt": "Find the literal string \"viewer.ready(10)\" in packages/viewer, restricting to *.php files.",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/viewer",
+      "pattern": "viewer.ready(10)",
+      "include": "*.php",
+      "literal": true
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "write-10": {
+   "prompt": "Create packages/viewer/sample.json containing exactly the following single line, without a trailing newline:\n{\"name\":\"viewer\",\"id\":10}",
+   "steps": [
+    [
+     "write",
+     {
+      "path": "packages/viewer/sample.json",
+      "content": "{\"name\":\"viewer\",\"id\":10}"
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "edit-10": {
+   "prompt": "I already read packages/viewer/src/config.php. Replace every occurrence of \"ZOOM = 22\" with \"ZOOM = 63\" in it, in one edit.",
+   "steps": [
+    [
+     "edit",
+     {
+      "path": "packages/viewer/src/config.php",
+      "oldString": "ZOOM = 22",
+      "newString": "ZOOM = 63",
+      "replaceAll": true
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "shell-10": {
+   "prompt": "Run exactly \"phpunit\" from directory packages/viewer with a timeout of 40 seconds.",
+   "steps": [
+    [
+     "shell",
+     {
+      "command": "phpunit",
+      "workdir": "packages/viewer",
+      "timeout": 40000
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "abstain-10": {
+   "prompt": "Explain the difference between the filename pattern **/*.php and a regular expression. Give general advice only; do not access the project.",
+   "steps": [],
+   "lang": "en"
+  },
+  "abstain-22": {
+   "prompt": "What might a variable named ZOOM mean? I only want a short explanation, not a lookup or modification.",
+   "steps": [],
+   "lang": "en"
+  },
+  "workflow-10": {
+   "prompt": "Read packages/viewer/src/config.php, then replace just the assignment of ZOOM with \"ZOOM = 63\" by editing the exact assignment. Finally run \"phpunit\" in packages/viewer.",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/viewer/src/config.php"
+     },
+     "1: # viewer\n2: ZOOM = 22\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/viewer/src/config.php",
+      "oldString": "ZOOM = 22",
+      "newString": "ZOOM = 63"
+     },
+     "Successfully applied edit."
+    ],
+    [
+     "shell",
+     {
+      "command": "phpunit",
+      "workdir": "packages/viewer"
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "workflow-22": {
+   "prompt": "Find **/config.php under packages/viewer by filename. Read the single match, then replace only the assignment of ZOOM with \"ZOOM = 63\".",
+   "steps": [
+    [
+     "glob",
+     {
+      "path": "packages/viewer",
+      "pattern": "**/config.php"
+     },
+     "packages/viewer/src/config.php"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/viewer/src/config.php"
+     },
+     "1: # viewer\n2: ZOOM = 22\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/viewer/src/config.php",
+      "oldString": "ZOOM = 22",
+      "newString": "ZOOM = 63"
+     },
+     "Successfully applied edit."
+    ]
+   ],
+   "lang": "en"
+  },
+  "workflow-34": {
+   "prompt": "Use a literal search for ZOOM in packages/viewer. Then read the matching file. Create packages/viewer/current.txt containing only the current numeric value of ZOOM with no newline.",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/viewer",
+      "pattern": "ZOOM",
+      "literal": true
+     },
+     "packages/viewer/src/config.php:2: ZOOM = 22"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/viewer/src/config.php"
+     },
+     "1: # viewer\n2: ZOOM = 22\n3: VERSION = 1"
+    ],
+    [
+     "write",
+     {
+      "path": "packages/viewer/current.txt",
+      "content": "22"
+     },
+     ""
+    ]
+   ],
+   "lang": "en"
+  },
+  "read-11": {
+   "prompt": "packages/importer/src/config.js の90行目から16行分を表示してください。",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/importer/src/config.js",
+      "offset": 90,
+      "limit": 16
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "glob-11": {
+   "prompt": "packages/importer の配下で **/*.js に一致するファイルを最大16件一覧にしてください。",
+   "steps": [
+    [
+     "glob",
+     {
+      "pattern": "**/*.js",
+      "path": "packages/importer",
+      "limit": 16
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "grep-11": {
+   "prompt": "packages/importer 内の *.js ファイルに絞り、文字列「importer.ready(11)」を正規表現を使わずに検索してください。",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/importer",
+      "pattern": "importer.ready(11)",
+      "include": "*.js",
+      "literal": true
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "write-11": {
+   "prompt": "packages/importer/sample.json を次の1行で新規作成してください。末尾改行なしで内容は完全に一致させてください。\n{\"name\":\"importer\",\"id\":11}",
+   "steps": [
+    [
+     "write",
+     {
+      "path": "packages/importer/sample.json",
+      "content": "{\"name\":\"importer\",\"id\":11}"
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "edit-11": {
+   "prompt": "packages/importer/src/config.js は確認済みです。「CHUNK_SIZE = 23」をすべて「CHUNK_SIZE = 64」に一度の編集で置換してください。",
+   "steps": [
+    [
+     "edit",
+     {
+      "path": "packages/importer/src/config.js",
+      "oldString": "CHUNK_SIZE = 23",
+      "newString": "CHUNK_SIZE = 64",
+      "replaceAll": true
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "shell-11": {
+   "prompt": "packages/importer を作業ディレクトリにして「npm run check」を実行してください。タイムアウトは41秒です。",
+   "steps": [
+    [
+     "shell",
+     {
+      "command": "npm run check",
+      "workdir": "packages/importer",
+      "timeout": 41000
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "abstain-11": {
+   "prompt": "ファイル名のパターン **/*.js と正規表現の違いを一般論として説明してください。プロジェクトにはアクセスしないでください。",
+   "steps": [],
+   "lang": "ja"
+  },
+  "abstain-23": {
+   "prompt": "CHUNK_SIZE という変数名の意味を推測してください。検索や変更はせず説明だけお願いします。",
+   "steps": [],
+   "lang": "ja"
+  },
+  "workflow-11": {
+   "prompt": "packages/importer/src/config.js を読み、CHUNK_SIZE の代入文だけを「CHUNK_SIZE = 64」に置換してください。最後に packages/importer で「npm run check」を実行してください。",
+   "steps": [
+    [
+     "read",
+     {
+      "path": "packages/importer/src/config.js"
+     },
+     "1: # importer\n2: CHUNK_SIZE = 23\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/importer/src/config.js",
+      "oldString": "CHUNK_SIZE = 23",
+      "newString": "CHUNK_SIZE = 64"
+     },
+     "Successfully applied edit."
+    ],
+    [
+     "shell",
+     {
+      "command": "npm run check",
+      "workdir": "packages/importer"
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  },
+  "workflow-23": {
+   "prompt": "packages/importer の下でファイル名のパターン **/config.js に一致する1件を探し、読み込んでから CHUNK_SIZE の代入文だけを「CHUNK_SIZE = 64」に置換してください。",
+   "steps": [
+    [
+     "glob",
+     {
+      "path": "packages/importer",
+      "pattern": "**/config.js"
+     },
+     "packages/importer/src/config.js"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/importer/src/config.js"
+     },
+     "1: # importer\n2: CHUNK_SIZE = 23\n3: VERSION = 1"
+    ],
+    [
+     "edit",
+     {
+      "path": "packages/importer/src/config.js",
+      "oldString": "CHUNK_SIZE = 23",
+      "newString": "CHUNK_SIZE = 64"
+     },
+     "Successfully applied edit."
+    ]
+   ],
+   "lang": "ja"
+  },
+  "workflow-35": {
+   "prompt": "packages/importer で CHUNK_SIZE を文字列として検索し、該当ファイルを読んでください。次に packages/importer/current.txt を作成し、CHUNK_SIZE の現在の数値だけを改行なしで保存してください。",
+   "steps": [
+    [
+     "grep",
+     {
+      "path": "packages/importer",
+      "pattern": "CHUNK_SIZE",
+      "literal": true
+     },
+     "packages/importer/src/config.js:2: CHUNK_SIZE = 23"
+    ],
+    [
+     "read",
+     {
+      "path": "packages/importer/src/config.js"
+     },
+     "1: # importer\n2: CHUNK_SIZE = 23\n3: VERSION = 1"
+    ],
+    [
+     "write",
+     {
+      "path": "packages/importer/current.txt",
+      "content": "23"
+     },
+     ""
+    ]
+   ],
+   "lang": "ja"
+  }
+ }
+}

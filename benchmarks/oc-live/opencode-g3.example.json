@@ -1,0 +1,50 @@
+{
+  "model": "local/cascade3",
+  "small_model": "local/cascade3",
+  "enabled_providers": [
+    "local"
+  ],
+  "provider": {
+    "local": {
+      "name": "Local G3",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "local-only"
+      },
+      "models": {
+        "cascade3": {
+          "name": "Cascade 3 G3",
+          "limit": {
+            "context": 32768,
+            "output": 4096
+          },
+          "reasoning": true,
+          "tool_call": true,
+          "temperature": true,
+          "options": {
+            "temperature": 0,
+            "chat_template_kwargs": {
+              "enable_thinking": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "permission": {
+    "*": "ask",
+    "read": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "external_directory": "ask"
+  },
+  "share": "disabled",
+  "agent": {
+    "build": {
+      "temperature": 0,
+      "steps": 12,
+      "prompt": "You are a Windows coding agent. Use exact drive-qualified file paths from the user. Read existing target files once before editing. Verify changes using available tests. Do not repeat identical failing tool calls. Respond in Japanese."
+    }
+  }
+}

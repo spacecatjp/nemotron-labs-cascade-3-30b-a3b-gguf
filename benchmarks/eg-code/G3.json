@@ -1,0 +1,130 @@
+[
+  {
+    "lang": "Python",
+    "code": "x=[2,3,5,7,11]\nprint(sum(x[-2::-2]))",
+    "expected": "10",
+    "actual": "33",
+    "ok": false,
+    "finish": "stop"
+  },
+  {
+    "lang": "Python",
+    "code": "print(17 // 4 + 17 % 4)",
+    "expected": "5",
+    "actual": "22",
+    "ok": false,
+    "finish": "stop"
+  },
+  {
+    "lang": "Python",
+    "code": "a=[[0]]*3\na[0][0]+=2\nprint(sum(x[0] for x in a))",
+    "expected": "6",
+    "actual": "6",
+    "ok": true,
+    "finish": "stop"
+  },
+  {
+    "lang": "Python",
+    "code": "print(len({True, 1, '1', 1.0, False}))",
+    "expected": "3",
+    "actual": "4",
+    "ok": false,
+    "finish": "stop"
+  },
+  {
+    "lang": "Python",
+    "code": "a=[lambda: i for i in range(4)]\nprint(a[0]()+a[2]())",
+    "expected": "6",
+    "actual": "0\n0\n0\n0",
+    "ok": false,
+    "finish": "stop"
+  },
+  {
+    "lang": "Python",
+    "code": "print('abracadabra'.replace('a','X',2).count('a'))",
+    "expected": "3",
+    "actual": "4",
+    "ok": false,
+    "finish": "stop"
+  },
+  {
+    "lang": "JavaScript",
+    "code": "console.log([2,4,6].reduce((a,b)=>a-b,20));",
+    "expected": "8",
+    "actual": "0",
+    "ok": false,
+    "finish": "stop"
+  },
+  {
+    "lang": "JavaScript",
+    "code": "console.log([10,2,3].sort()[1]);",
+    "expected": "2",
+    "actual": "3",
+    "ok": false,
+    "finish": "stop"
+  },
+  {
+    "lang": "JavaScript",
+    "code": "console.log((0 ?? 7) + (0 || 5));",
+    "expected": "5",
+    "actual": "5",
+    "ok": true,
+    "finish": "stop"
+  },
+  {
+    "lang": "JavaScript",
+    "code": "console.log('12' + 3 * 2);",
+    "expected": "126",
+    "actual": "36",
+    "ok": false,
+    "finish": "stop"
+  },
+  {
+    "lang": "JavaScript",
+    "code": "let x=3; console.log(x++ + ++x);",
+    "expected": "8",
+    "actual": "6",
+    "ok": false,
+    "finish": "stop"
+  },
+  {
+    "lang": "JavaScript",
+    "code": "console.log(new Set([1,1,'1',NaN,NaN]).size);",
+    "expected": "3",
+    "actual": "4",
+    "ok": false,
+    "finish": "stop"
+  },
+  {
+    "lang": "PHP 8",
+    "code": "$a = [1,2,3]; $b=$a; $b[]=4; echo count($a);",
+    "expected": "3",
+    "actual": "3",
+    "ok": true,
+    "finish": "stop"
+  },
+  {
+    "lang": "PHP 8",
+    "code": "echo count(array_filter([0, '0', '', null, 'x', 5]));",
+    "expected": "2",
+    "actual": "5",
+    "ok": false,
+    "finish": "stop"
+  },
+  {
+    "lang": "PHP 8",
+    "code": "echo strlen('ABC') + strpos('xyz','z');",
+    "expected": "5",
+    "actual": "3",
+    "ok": false,
+    "finish": "stop"
+  },
+  {
+    "lang": "PHP 8",
+    "code": "echo array_sum(array_map(fn($x)=>$x*$x,[1,2,3]));",
+    "expected": "14",
+    "actual": "14",
+    "ok": true,
+    "finish": "stop"
+  }
+]
